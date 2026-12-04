@@ -62,6 +62,7 @@ select {
     --text: #202838;
     /*header*/
     --header-bg: rgb(239 239 239 / 0.7);
+    --mobile-header-bg: rgb(239 239 239 / 95%);
     --header-border-color: transparent;
     --header-menu-color : black;
     --header-action-border: #e1e5eb;
@@ -74,6 +75,7 @@ select {
     --text: #f2f5fa;
     /*header*/
     --header-bg: rgb(55 55 55 / 50%);
+    --mobile-header-bg: rgb(55 55 55 / 95%);
     --header-border-color: transparent;
     --header-menu-color : #ffffff;
     --header-action-border: #e1e5eb;
