@@ -1,10 +1,16 @@
 import HeaderComponentStyle from './HeaderComponent.module.css'
 import {Link, NavLink} from "react-router-dom";
 import {useLayoutEffect, useState} from "react";
+import { useLanguage } from '../../lib/LanguageContext';
+import {useTranslation} from "../../lib/useTranslation.ts";
 
 type Theme = 'light' | 'dark';
 
 export default function HeaderComponent() {
+
+    const t = useTranslation();
+
+    const { language, toggleLanguage } = useLanguage();
 
     const [theme, setTheme] = useState<Theme>(() =>
         localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'
@@ -39,17 +45,17 @@ export default function HeaderComponent() {
                         className={({ isActive }) =>
                             isActive ? HeaderComponentStyle.activeHeaderActionButton : ""
                         }>
-                        خانه
+                        {t('nav.home')}
                     </NavLink>
                     <NavLink
                         to="/teamList"
                         className={({ isActive }) =>
                             isActive ? HeaderComponentStyle.activeHeaderActionButton : ""
                         }>
-                        تیم ها
+                        {t('nav.teams')}
                     </NavLink>
-                    <Link to="/teamList">پشتیبانی</Link>
-                    <Link to="/teamList">وبلاگ</Link>
+                    <Link to="/teamList">{t('nav.support')}</Link>
+                    <Link to="/teamList">{t('nav.blog')}</Link>
                 </div>
                 <div className={HeaderComponentStyle.headerActionButtonsDiv}>
                     <button
@@ -67,8 +73,8 @@ export default function HeaderComponent() {
                             </svg>
                         )}
                     </button>
-                    <button>
-                        EN
+                    <button type="button" onClick={toggleLanguage}>
+                        { language === 'fa' ? 'EN' : 'FA' }
                     </button>
                 </div>
             </div>
