@@ -3,7 +3,7 @@ import AppStyle from './App.module.css'
 import HeaderComponent from "../components/header-component/HeaderComponent.tsx";
 import FooterComponent from "../components/footer-component/FooterComponent.tsx";
 
-function App() {
+export default function App() {
     return (
         <>
             <HeaderComponent />
@@ -16,5 +16,3 @@ function App() {
         </>
     )
 }
-
-export default App
