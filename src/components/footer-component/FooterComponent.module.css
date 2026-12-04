@@ -1,9 +1,9 @@
-footer{
+.footerStyle{
     width: 100%;
     background-color: #525b6b;
 }
 @media (max-width: 630px) {
-    footer {
+    .footerStyle {
         padding-bottom: 80px;
     }
 }
