@@ -5,4 +5,5 @@ export type TeamsModel = {
   contact_email: string | null;
   github_url: string | null;
   created_at : string | null ;
+  logo_path : string;
 };

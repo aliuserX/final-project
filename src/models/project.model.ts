@@ -1,0 +1,13 @@
+export interface ProjectModel {
+    id: string;
+    slug: string;
+    title: string;
+    thumbnail_url: string | null;
+    summary: string | null;
+    problem: string | null;
+    solution: string | null;
+    learnings: string | null;
+    github_repo_url: string;
+    live_site_url: string;
+    created_at: string;
+}
