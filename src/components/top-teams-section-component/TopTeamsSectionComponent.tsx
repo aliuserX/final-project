@@ -9,7 +9,7 @@ import TopTeamsSkeletonSectionComponent
 
 function TopTeamsSectionComponent() {
     const [teams, setTeams] = useState<TeamsModel[]>([]);
-    const [error, setError] = useState<string | null>(null);
+    // const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
 
 
@@ -20,7 +20,7 @@ function TopTeamsSectionComponent() {
                 .select("*");
 
             if (error) {
-                setError(error.message);
+                // setError(error.message);
             } else {
                 setTeams((data ?? []) as TeamsModel[]);
             }
