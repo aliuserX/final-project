@@ -42,7 +42,8 @@ body {
     min-height: 100svh;
     display: flex;
     flex-direction: column;
-    background-color: #F7F8FC;
+    background-color: var(--page-bg);
+    color: var(--text);
 }
 button,
 input,
@@ -55,6 +56,30 @@ select {
     display: flex;
     flex-direction: column;
     min-width: 0;
+}
+:root {
+    --page-bg: #f7f9fc;
+    --text: #202838;
+    /*header*/
+    --header-bg: rgb(239 239 239 / 0.7);
+    --header-border-color: transparent;
+    --header-menu-color : black;
+    --header-action-border: #e1e5eb;
+    --header-action-button-bg: #ffffff !important;
+    --header-action-button-text: #525b6b;
+    --header-action-button-border: #e1e5eb;
+}
+:root[data-theme='dark'] {
+    --page-bg: #171c25;
+    --text: #f2f5fa;
+    /*header*/
+    --header-bg: rgb(55 55 55 / 50%);
+    --header-border-color: transparent;
+    --header-menu-color : #ffffff;
+    --header-action-border: #e1e5eb;
+    --header-action-button-bg: #ffffff;
+    --header-action-button-text: #525b6b;
+    --header-action-button-border: #e1e5eb;
 }
 @media (max-width: 767px) {
     html {

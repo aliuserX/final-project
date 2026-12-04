@@ -1,18 +1,24 @@
 header {
     width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
     position: sticky;
     top: 0;
     z-index: 10;
     height: 50px;
     align-items: center;
-    border-bottom: 1px solid #cccccc;
+    border-style: solid;
+    border-color: var(--header-border-color);
+    border-width: 0 1px 1px 1px ;
+    border-bottom-left-radius:7px ;
+    border-bottom-right-radius:7px ;
     display: flex;
     justify-content: center;
-    background: rgb(255 255 255 / 70%);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
-.main-header-div{
+.mainHeaderDiv {
     width: 100%;
     max-width: 1200px;
     display: flex;
@@ -22,15 +28,15 @@ header {
     padding: 0 10px;
     position: relative;
 }
-.main-header-div a{
+.mainHeaderDiv a {
     display: flex;
     align-items: center;
     gap: 5px;
-    color: black;
+    color: var(--header-menu-color);
     text-decoration: none;
     flex-shrink: 0;
 }
-.header-action-buttons-div{
+.headerMenuButtonsDiv {
     display: flex;
     height: 100%;
     align-items: center;
@@ -39,17 +45,38 @@ header {
     left: 50%;
     transform: translateX(-50%);
 }
-.header-action-buttons-div a{
+.headerMenuButtonsDiv a {
     padding: 0 5px;
     border-bottom: 2px solid transparent;
     height: 100%;
 }
-.active-header-action-button{
-    color : #12A593 !important;
+.activeHeaderActionButton {
+    color: #12A593 !important;
     border-bottom: 2px solid #12A593 !important;
 }
+.headerActionButtonsDiv{
+    display: flex;
+    gap: 10px;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+.headerActionButtonsDiv button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: none;
+    border-radius: 7px;
+    height: 35px;
+    width: 35px;
+    border: var(--header-action-border);
+    color: var(--header-action-button-text);
+    border: 1px solid var(--header-action-button-border);
+    background-color: var(--header-action-button-bg) ;
+}
 @media (max-width: 630px) {
-    .header-action-buttons-div {
+    .headerMenuButtonsDiv {
         display: none;
     }
 }

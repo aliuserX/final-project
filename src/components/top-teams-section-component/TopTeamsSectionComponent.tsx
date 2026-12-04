@@ -1,6 +1,34 @@
 import topTeamsSectionComponentStyle from './TopTeamsSectionComponent.module.css'
+import {Link} from "react-router-dom";
+import {useEffect, useState} from "react";
+import {supabase} from "../../lib/supabase.ts";
+import type {TeamsModel} from "../../models/teams.model.ts";
+import TopTeamsSkeletonSectionComponent
+    from "../../skeleton-components/top-teams-skeleton-section-component/TopTeamsSkeletonSectionComponent.tsx";
+
 
 function TopTeamsSectionComponent() {
+    const [teams, setTeams] = useState<TeamsModel[]>([]);
+    const [error, setError] = useState<string | null>(null);
+    const [loading, setLoading] = useState(true);
+
+
+    useEffect(() => {
+        const getTeams = async () => {
+            const { data, error } = await supabase
+                .from("teams")
+                .select("*");
+
+            if (error) {
+                setError(error.message);
+            } else {
+                setTeams((data ?? []) as TeamsModel[]);
+            }
+            setLoading(false);
+        };
+        getTeams();
+    }, []);
+
     return (
         <section className={topTeamsSectionComponentStyle['top-team-section']}>
             <div className={topTeamsSectionComponentStyle['top-team-section-header']}>
@@ -13,54 +41,29 @@ function TopTeamsSectionComponent() {
                 </span>
             </div>
             <div className={topTeamsSectionComponentStyle['top-team-article-list']}>
-                <article className={topTeamsSectionComponentStyle['top-team-article']}>
-                    <div className={topTeamsSectionComponentStyle['top-team-article-image']}>
-
-                    </div>
-                    <div className={topTeamsSectionComponentStyle['top-team-article-information']}>
-                        <span>تیم پارس کد</span>
-                        <span>ما تیم توسعه فرانتنذ هستیم</span>
-                        <button className={topTeamsSectionComponentStyle['top-team-article-button']}>
-                            مشاهده تیم
-                        </button>
-                    </div>
-                </article>
-                <article className={topTeamsSectionComponentStyle['top-team-article']}>
-                    <div className={topTeamsSectionComponentStyle['top-team-article-image']}>
-
-                    </div>
-                    <div className={topTeamsSectionComponentStyle['top-team-article-information']}>
-                        <span>تیم پارس کد</span>
-                        <span>ما تیم توسعه فرانتنذ هستیم</span>
-                        <button className={topTeamsSectionComponentStyle['top-team-article-button']}>
-                            مشاهده تیم
-                        </button>
-                    </div>
-                </article>
-                <article className={topTeamsSectionComponentStyle['top-team-article']}>
-                    <div className={topTeamsSectionComponentStyle['top-team-article-image']}>
-
-                    </div>
-                    <div className={topTeamsSectionComponentStyle['top-team-article-information']}>
-                        <span>تیم پارس کد</span>
-                        <span>ما تیم توسعه فرانتنذ هستیم</span>
-                        <button className={topTeamsSectionComponentStyle['top-team-article-button']}>
-                            مشاهده تیم
-                        </button>
-                    </div>
-                </article>
-                <article className={topTeamsSectionComponentStyle['top-team-article']}>
-                    <div className={topTeamsSectionComponentStyle['top-team-article-image']}>
-
-                    </div>
-                    <div className={topTeamsSectionComponentStyle['top-team-article-information']}>
-                        <span>تیم پارس کد</span>
-                        <span>ما تیم توسعه فرانتنذ هستیم</span>
-                        <button className={topTeamsSectionComponentStyle['top-team-article-button']}>
-                            مشاهده تیم
-                        </button>
-                    </div>
-                </article>
+                {loading ? (
+                    <TopTeamsSkeletonSectionComponent count={4} />
+                ) : (
+                    teams.map((team) => (
+                        <article className={topTeamsSectionComponentStyle['top-team-article']}
+                                 key={team.id}>
+                            <div className={topTeamsSectionComponentStyle['top-team-article-image']}>
+                                {team.contact_email ? (
+                                    <span>{team.contact_email}</span>
+                                ) : (
+                                    <span>تصویری وجود ندارد</span>
+                                )}
+                            </div>
+                            <div className={topTeamsSectionComponentStyle['top-team-article-information']}>
+                                <span>{team.name}</span>
+                                <span>{team.description}</span>
+                                <Link to={`/team-details/${team.id}`} className={topTeamsSectionComponentStyle['top-team-article-button']}>
+                                    مشاهده تیم
+                                </Link>
+                            </div>
+                        </article>
+                    ))
+                )}
             </div>
         </section>
     )

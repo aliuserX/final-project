@@ -1,23 +1,19 @@
-.hero-section{
+.heroSection{
     width: 100%;
     text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    border-bottom: 1px solid #cccccc;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: 1fr;
     padding: 30px 0;
 }
-.hero-section h2 {
+.heroSection h2 {
     font-size: 20px;
     padding: 0;
     margin: 0;
 }
-.hero-section span{
+.heroSection span{
     font-size: 15px;
 }
-.hero-section-login-button{
+.heroSectionLoginButton{
     box-shadow: none;
     border: 0;
     background-color: #12A593;
@@ -30,4 +26,9 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
+}
+@media (min-width: 768px) {
+    .heroSection {
+        grid-template-columns: 1fr 1fr;
+    }
 }
