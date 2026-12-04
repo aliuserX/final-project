@@ -30,8 +30,8 @@ function TopTeamsSectionComponent() {
     }, []);
 
     return (
-        <section className={topTeamsSectionComponentStyle['top-team-section']}>
-            <div className={topTeamsSectionComponentStyle['top-team-section-header']}>
+        <section className={topTeamsSectionComponentStyle.topTeamSection}>
+            <div className={topTeamsSectionComponentStyle.topTeamSectionHeader}>
                 <span>تیم های برتر</span>
                 <span>
                     همه تیم ها
@@ -40,24 +40,24 @@ function TopTeamsSectionComponent() {
                     </svg>
                 </span>
             </div>
-            <div className={topTeamsSectionComponentStyle['top-team-article-list']}>
+            <div className={topTeamsSectionComponentStyle.topTeamArticleList}>
                 {loading ? (
                     <TopTeamsSkeletonSectionComponent count={4} />
                 ) : (
                     teams.map((team) => (
-                        <article className={topTeamsSectionComponentStyle['top-team-article']}
+                        <article className={topTeamsSectionComponentStyle.topTeamArticle}
                                  key={team.id}>
-                            <div className={topTeamsSectionComponentStyle['top-team-article-image']}>
-                                {team.contact_email ? (
-                                    <span>{team.contact_email}</span>
+                            <div className={topTeamsSectionComponentStyle.topTeamArticleImage}>
+                                {team.logo_path ? (
+                                    <img src={supabase.storage.from('team-logos').getPublicUrl(team.logo_path).data.publicUrl} alt="عکس تیم"/>
                                 ) : (
                                     <span>تصویری وجود ندارد</span>
                                 )}
                             </div>
-                            <div className={topTeamsSectionComponentStyle['top-team-article-information']}>
+                            <div className={topTeamsSectionComponentStyle.topTeamArticleInformation}>
                                 <span>{team.name}</span>
                                 <span>{team.description}</span>
-                                <Link to={`/team-details/${team.id}`} className={topTeamsSectionComponentStyle['top-team-article-button']}>
+                                <Link to={`/team-details/${team.id}`} className={topTeamsSectionComponentStyle.topTeamArticleButton}>
                                     مشاهده تیم
                                 </Link>
                             </div>

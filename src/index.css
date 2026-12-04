@@ -70,7 +70,7 @@ select {
     --header-action-button-border: #e1e5eb;
 }
 :root[data-theme='dark'] {
-    --page-bg: #171c25;
+    --page-bg: #080a0c;
     --text: #f2f5fa;
     /*header*/
     --header-bg: rgb(55 55 55 / 50%);
