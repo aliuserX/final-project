@@ -6,7 +6,7 @@ export interface MemberModel {
     role: string;
     professional_title: string | null;
     bio: string | null;
-    avatar_url: string | null;
+    avatar_url: string ;
     resume_pdf_url: string | null;
     github_url: string | null;
     linkedin_url: string | null;

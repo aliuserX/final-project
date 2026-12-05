@@ -1,0 +1,12 @@
+.HomepageDescriptionComponentStyle{
+    font-size: 15px;
+    padding:0 20px;
+    line-height: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.HomepageDescriptionComponentStyle span:first-child{
+    font-weight: bold;
+    font-size: 18px;
+}
