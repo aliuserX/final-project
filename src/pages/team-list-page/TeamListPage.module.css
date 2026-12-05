@@ -1,0 +1,94 @@
+.memberSection {
+    width: 100%;
+    padding: 30px 10px;
+    gap: 20px;
+    display: flex;
+    flex-direction: column;
+}
+.memberSectionTitle{
+    width: 100%;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+.memberSectionTitleMemberDiv{
+    text-align: center;
+    align-items: stretch;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+.memberDiv {
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    gap: 10px;
+    padding: 0 0 10px 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.memberDiv > div:first-child{
+    width: 250px;
+    height: 250px;
+    background-color: antiquewhite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.memberDiv > div:first-child img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.memberDiv > span:first-of-type {
+    font-weight: 600;
+}
+.resumeButton{
+    width: 100%;
+    border-radius: 7px;
+    border : 1px solid #12A593;
+    background-color: transparent;
+    color: var(--text);
+    height: 40px;
+    cursor: pointer;
+    margin-top: auto;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.resumeButton:hover{
+    background-color:#12A593 ;
+    color: #ffffff !important;
+}
+.skillsDiv{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+.skillsDiv span{
+    padding: 5px 10px;
+    background-color: var(--skill-tag-background-color);
+    border-radius: 10px;
+    color: var(--skill-tag-color);
+}
+@media (min-width: 500px) {
+    .memberSectionTitleMemberDiv {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (min-width: 900px) {
+    .memberSectionTitleMemberDiv {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 30px 50px;
+    }
+}
