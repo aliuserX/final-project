@@ -1,17 +1,15 @@
 import HeroSectionComponent from "../../components/hero-section-component/heroSectionComponent.tsx";
-import TopMembersSectionComponent
-    from "../../components/top-members-section-component/TopMembersSectionComponent.tsx";
-import TopTeamsSectionComponent from "../../components/top-teams-section-component/TopTeamsSectionComponent.tsx";
-import TopProjectsSectionComponent
-    from "../../components/top-projects-section-component/TopProjectsSectionComponent.tsx";
+import MembersSectionComponent
+    from "../../components/members-section-component/MembersSectionComponent.tsx";
+import HomepageDescriptionComponent
+    from "../../components/homepage-description-component/homepageDescriptionComponent.tsx";
 
 function HomePage() {
     return (
         <>
             <HeroSectionComponent />
-            <TopTeamsSectionComponent />
-            <TopProjectsSectionComponent />
-            <TopMembersSectionComponent />
+            <HomepageDescriptionComponent />
+            <MembersSectionComponent />
         </>
     )
 }
