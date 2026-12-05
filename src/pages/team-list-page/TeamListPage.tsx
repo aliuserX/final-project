@@ -5,12 +5,15 @@ import {supabase} from "../../lib/supabase.ts";
 import MemberSkeletonComponent
     from "../../skeleton-components/member-skeleton-component/MemberSkeletonComponent.tsx";
 import {Link} from "react-router-dom";
+import {useTranslation} from "../../lib/useTranslation.ts";
 
 
 export default function TeamListPage() {
     const [members, setMembers] = useState<MemberModel[]>([]);
     // const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
+
+    const t = useTranslation();
 
     useEffect(() => {
         const getMembers = async () => {
@@ -56,7 +59,7 @@ export default function TeamListPage() {
                             </div>
                             <Link to={`/teamList/${member.slug}`}
                                   className={TeamListPageComponentStyle.resumeButton}>
-                                مشاهده رزومه
+                                {t('memberList.resumeButton')}
                             </Link>
                         </div>
                     ))

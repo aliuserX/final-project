@@ -18,6 +18,11 @@ const en = {
     'homepageDescription.text3' : 'We work in front-end development with React and in user interface design. For us, building a page isn’t just about writing a few components and calling it a day. We think about what visitors see when they arrive, how they find their way around, and whether using the site feels easy and enjoyable. From layouts and colors to clean code and the little details of user experience, we want every decision to have a good reason behind it.',
     'homepageDescription.text4' : 'We’re still learning, and honestly, that’s one of our favorite parts. Sometimes an idea starts as a simple sketch, changes a few times along the way, and ends up much better than the first version. We give each other feedback, learn from one another, and work through problems together when we get stuck. We might not always agree at first, but those different perspectives help us make the final result stronger.',
     'homepageDescription.text5' : 'We call ourselves Team Rocket because we want every project to move us forward: a chance to experiment, improve, and build something genuinely worth using. This site is where we share that journey: the projects we’ve worked on, the things we’ve learned, and the ideas that are still taking shape. Welcome to our little three-person world, where design, code, and plenty of trial and error come together to help an idea finally take flight.',
+
+    'memberList.resumeButton' : 'View Resume',
+
+
+
 } satisfies Record<keyof typeof fa, string>;
 
 export default en;

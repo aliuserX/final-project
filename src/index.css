@@ -71,7 +71,7 @@ select {
     --header-action-button-border: #e1e5eb;
 
     --skill-tag-color : black ;
-    --skillTagBackgroundColor : rgb(239 239 239 / 0.7);
+    --skill-tag-background-color : rgb(225 225 225 / 0.7);
 }
 :root[data-theme='dark'] {
     --page-bg: #080a0c;
