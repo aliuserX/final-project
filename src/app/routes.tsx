@@ -2,7 +2,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import HomePage from '../pages/homepage/Homepage';
 import App from "./App.tsx";
 import TeamListPage from "../pages/team-list-page/TeamListPage.tsx";
-import TeamDetailsPage from "../pages/team-details-page/TeamDetailsPage.tsx";
+import ResumePage from "../pages/resume-page/ResumePage.tsx";
 
 
 export const router = createBrowserRouter([
@@ -19,8 +19,8 @@ export const router = createBrowserRouter([
                 element: <TeamListPage />,
             },
             {
-                path: "team-details/:teamId",
-                element: <TeamDetailsPage />,
+                path: "teamList/:memberSlug",
+                element: <ResumePage />,
             },
         ]
     },

@@ -1,66 +1,67 @@
+import TeamListPageComponentStyle from './TeamListPage.module.css'
 import {useEffect, useState} from "react";
-import type {TeamsModel} from "../../models/teams.model.ts";
+import type {MemberModel} from "../../models/member.model.ts";
 import {supabase} from "../../lib/supabase.ts";
+import MemberSkeletonComponent
+    from "../../skeleton-components/member-skeleton-component/MemberSkeletonComponent.tsx";
+import {Link} from "react-router-dom";
 
 
-function TeamListPage() {
-    const [teams, setTeams] = useState<TeamsModel[]>([]);
+export default function TeamListPage() {
+    const [members, setMembers] = useState<MemberModel[]>([]);
+    // const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        const getTeams = async () => {
+        const getMembers = async () => {
             const { data, error } = await supabase
-                .from("teams")
-                .select("*");
+                .from("members")
+                .select("* , member_skills (skills (id, name, slug))");
 
             if (error) {
-                setError(error.message);
+                // setError(error.message);
             } else {
-                setTeams((data ?? []) as TeamsModel[]);
+                setMembers((data ?? []) as MemberModel[]);
             }
-
             setLoading(false);
         };
-
-        getTeams();
+        getMembers();
     }, []);
-
-    if (loading) return <p>در حال بارگذاری تیم‌ها...</p>;
-    if (error) return <p>خطا: {error}</p>;
-    if (teams.length === 0) return <p>تیمی پیدا نشد.</p>;
-
     return (
-        <>
-            <div className="teams-list">
-                {teams.map((team) => (
-                    <div className="team-card" key={team.id}>
-                        <h2>{team.name}</h2>
-
-                        {team.description && <p>{team.description}</p>}
-
-                        {team.contact_email && (
-                            <a href={`mailto:${team.contact_email}`}>
-                                {team.contact_email}
-                            </a>
-                        )}
-
-                        {team.github_url && (
-                            <a href={team.github_url} target="_blank" rel="noreferrer">
-                                GitHub
-                            </a>
-                        )}
-                    </div>
-                ))}
+        <section className={TeamListPageComponentStyle.memberSection}>
+            <div className={TeamListPageComponentStyle.memberSectionTitleMemberDiv}>
+                {loading ? (
+                    <MemberSkeletonComponent count={3} />
+                ) :(
+                    members.map((member) => (
+                        <div className={TeamListPageComponentStyle.memberDiv}
+                             key={member.id}>
+                            <div>
+                                <img
+                                    src={supabase.storage
+                                        .from("memberImages")
+                                        .getPublicUrl(member.avatar_url).data.publicUrl}
+                                    alt={`تصویر ${member.full_name}`}
+                                    loading="lazy"
+                                />
+                            </div>
+                            <span>{member.full_name}</span>
+                            <span>{member.role}</span>
+                            <div className={TeamListPageComponentStyle.skillsDiv}>
+                                {member.member_skills?.map((item) =>
+                                    item.skills ? (
+                                        <span key={item.skills.id}>{item.skills.name}</span>
+                                    ) : null
+                                )}
+                            </div>
+                            <Link to={`/teamList/${member.slug}`}
+                                  className={TeamListPageComponentStyle.resumeButton}>
+                                مشاهده رزومه
+                            </Link>
+                        </div>
+                    ))
+                )}
             </div>
-            <iframe
-                src="https://copyarzan.ir/"
-                title="دموی سایت کپی ارزان"
-                loading="lazy"
-                style={{ width: "100%", height: "80vh", border: 0 }}
-            />
-        </>
+        </section>
     )
 }
-
-export default TeamListPage

@@ -2,8 +2,8 @@ import MembersSectionComponentStyle from './MembersSectionComponent.module.css'
 import {supabase} from "../../lib/supabase.ts";
 import {useEffect, useState} from "react";
 import type {MemberModel} from "../../models/member.model.ts";
-import TopTeamsSkeletonSectionComponent
-    from "../../skeleton-components/top-teams-skeleton-section-component/TopTeamsSkeletonSectionComponent.tsx";
+import MemberSkeletonComponent
+    from "../../skeleton-components/member-skeleton-component/MemberSkeletonComponent.tsx";
 export default function MembersSectionComponent() {
 
     const [members, setMembers] = useState<MemberModel[]>([]);
@@ -33,7 +33,7 @@ export default function MembersSectionComponent() {
             </div>
             <div className={MembersSectionComponentStyle.memberSectionTitleMemberDiv}>
                 {loading ? (
-                    <TopTeamsSkeletonSectionComponent count={3} />
+                    <MemberSkeletonComponent count={3} />
                 ) :(
                     members.map((member) => (
                         <div className={MembersSectionComponentStyle.memberDiv}

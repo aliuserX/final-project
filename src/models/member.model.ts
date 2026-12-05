@@ -12,4 +12,11 @@ export interface MemberModel {
     linkedin_url: string | null;
     email: string | null;
     created_at: string;
+    member_skills?: {
+        skills: {
+            id: string;
+            name: string;
+            slug: string;
+        } | null;
+    }[];
 }
