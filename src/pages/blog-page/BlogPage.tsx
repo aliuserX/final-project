@@ -3,6 +3,9 @@ import {supabase} from "../../lib/supabase.ts";
 import {useEffect, useState} from "react";
 import type {PostModel} from "../../models/post.model.ts";
 import type {PostTagModel} from "../../models/postTag.model.ts";
+import {useTranslation} from "../../lib/useTranslation.ts";
+import {useLanguage} from "../../lib/LanguageContext.tsx";
+import {Link} from "react-router-dom";
 
 type PostRow = Omit<PostModel, "author" | "tags"> & {
     members: NonNullable<PostModel["author"]> | NonNullable<PostModel["author"]>[] | null;
@@ -15,6 +18,8 @@ export default function BlogPage() {
     const [posts, setPosts] = useState<PostModel[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const t = useTranslation();
+    const { language } = useLanguage();
 
     useEffect(() => {
         let cancelled = false;
@@ -26,11 +31,10 @@ export default function BlogPage() {
             const { data, error } = await supabase
                 .from("posts")
                 .select(`
-                    id, slug, title, summary, body, published_at, created_at,
-                    members (id, slug, full_name),
-                    post_tag_links (
-                        post_tags (id, name, slug)
-                    )
+                    id, slug, title, en_title, summary, en_summary,
+                    body, en_body, published_at, created_at,
+                    members (id, slug, full_name, en_full_name),
+                    post_tag_links (post_tags (id, name , en_name , slug))
                 `)
                 .order("created_at", { ascending: false });
 
@@ -61,20 +65,25 @@ export default function BlogPage() {
 
     return (
         <section className={BlogPageComponentStyle.blogSectionStyle}>
-            <span className={BlogPageComponentStyle.blogPageTitle}>نوشته های تیم</span>
+            <span className={BlogPageComponentStyle.blogPageTitle}>{t('blogPage.mainTitle')}</span>
             {posts.map((post) => (
                 <article key={post.id} className={BlogPageComponentStyle.blogArticleStyle}>
-                    <span>{post.title}</span>
-                    <span>{post.summary}</span>
+                    <span>{language === 'fa' ? post.title : post.en_title}</span>
+                    <span>{language === 'fa' ? post.summary : post.en_summary}</span>
                     <div className={BlogPageComponentStyle.blogInformationStyle}>
                         <span>
-                            نوشته شده توسط:  {post.author?.full_name ?? "نویسنده نامشخص"}
+                            {t('blogPage.WrittenBy')}{' '}
+                            {language === 'fa'
+                                ? post.author?.full_name ?? 'نویسنده نامشخص'
+                                : post.author?.en_full_name ?? 'Unknown author'}
                         </span>
                         <div className={BlogPageComponentStyle.blogInformationTags}>
                             {post.tags.map((tag) => (
-                                <span key={tag.id} className={BlogPageComponentStyle.decision}>{tag.name}</span>
+                                <span key={tag.id} className={BlogPageComponentStyle.decision}>{language === 'fa' ? tag.name : tag.en_name}</span>
                             ))}
-                            <button>مشاهده کل نوشته</button>
+                            <Link to={`/blog/${post.slug}`}>
+                                {t('blogPage.moreButtonText')}
+                            </Link>
                         </div>
                     </div>
                 </article>

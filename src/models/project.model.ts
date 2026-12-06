@@ -5,6 +5,7 @@ export interface ProjectModel {
     id: string;
     slug: string;
     title: string;
+    en_title: string;
     thumbnail_url: string | null;
     summary: string | null;
     problem: string | null;
@@ -14,5 +15,5 @@ export interface ProjectModel {
     live_site_url: string;
     created_at: string;
     tags? : ProjectTagModel[];
-    members? : Pick<MemberModel, "id" | "slug" | "full_name">[];
+    members? : Pick<MemberModel, "id" | "slug" | "full_name" | "en_full_name">[];
 }

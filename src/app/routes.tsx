@@ -4,6 +4,7 @@ import App from "./App.tsx";
 import TeamListPage from "../pages/team-list-page/TeamListPage.tsx";
 import ResumePage from "../pages/resume-page/ResumePage.tsx";
 import BlogPage from "../pages/blog-page/BlogPage.tsx";
+import FullNoteBlogPage from "../pages/full-note-blog-page/FullNoteBlogPage.tsx";
 
 
 export const router = createBrowserRouter([
@@ -27,10 +28,10 @@ export const router = createBrowserRouter([
                 path: "/blog",
                 element: <BlogPage />,
             },
-            // {
-            //     path: "/blog/:blogSlug",
-            //     element: <BlogPage />,
-            // },
+            {
+                path: "/blog/:blogSlug",
+                element: <FullNoteBlogPage />,
+            },
         ]
     },
 ]);

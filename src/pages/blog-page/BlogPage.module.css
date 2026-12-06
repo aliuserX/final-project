@@ -28,13 +28,14 @@
     align-items: center;
     gap: 10px;
 }
-.blogInformationStyle button{
+.blogInformationStyle a{
     padding: 5px 15px;
     background-color: var(--blog-more-button-background-color);
     color: var(--blog-more-button-color);
     border-radius: 7px;
     border: 0;
     cursor: pointer;
+    text-decoration: none;
 }
 .blogInformationTags{
     display: flex;

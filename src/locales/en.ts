@@ -35,6 +35,10 @@ const en = {
     'memberSlug.projectCreators' : 'Project creators:',
     'memberSlug.toolsUsed' : 'Tools used:',
 
+    'blogPage.mainTitle' : 'Team writings / Team notes',
+    'blogPage.moreButtonText' : 'View all note',
+    'blogPage.WrittenBy' : 'Written by:',
+
 
 
 } satisfies Record<keyof typeof fa, string>;
