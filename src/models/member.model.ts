@@ -1,3 +1,6 @@
+import type {MemberExperienceModel} from "./memberExperience.model.ts";
+import type {ProjectModel} from "./project.model.ts";
+
 export interface MemberModel {
     id: string;
     team_id: string | null;
@@ -19,4 +22,6 @@ export interface MemberModel {
             slug: string;
         } | null;
     }[];
+    member_experiences?: MemberExperienceModel[];
+    projects?:ProjectModel[];
 }

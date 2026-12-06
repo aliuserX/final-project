@@ -1,3 +1,6 @@
+import type {ProjectTagModel} from "./projectTag.model.ts";
+import type {MemberModel} from "./member.model.ts";
+
 export interface ProjectModel {
     id: string;
     slug: string;
@@ -10,4 +13,6 @@ export interface ProjectModel {
     github_repo_url: string;
     live_site_url: string;
     created_at: string;
+    tags? : ProjectTagModel[];
+    members? : Pick<MemberModel, "id" | "slug" | "full_name">[];
 }
