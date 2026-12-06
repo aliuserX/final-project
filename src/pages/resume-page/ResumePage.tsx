@@ -6,9 +6,10 @@ import {useEffect, useState} from "react";
 import {useTranslation} from "../../lib/useTranslation.ts";
 import type {ProjectModel} from "../../models/project.model.ts";
 import type {ProjectTagModel} from "../../models/projectTag.model.ts";
+import {useLanguage} from "../../lib/LanguageContext.tsx";
 type ProjectRow = Omit<ProjectModel, "members" | "tags"> & {
     project_members: {
-        members: Pick<MemberModel, "id" | "slug" | "full_name"> | null;
+        members: Pick<MemberModel, "id" | "slug" | "full_name" | "en_full_name"> | null;
     }[];
     project_tag_links: {
         project_tags: ProjectTagModel | null;
@@ -25,6 +26,7 @@ export default function ResumePage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const t = useTranslation();
+    const { language } = useLanguage();
 
     useEffect(() => {
         if (!memberSlug) {
@@ -43,13 +45,13 @@ export default function ResumePage() {
                     *,
                     member_skills (skills (id, name, slug)),
                     member_experiences (
-                        id, member_id, title, description,
+                        id, member_id, title , en_title, description,
                         start_date, end_date, sort_order, experience_image
                     ),
                     project_members (
                         projects (
                             *,
-                            project_members (members (id, slug, full_name)),
+                            project_members (members (id, slug, full_name , en_full_name)),
                             project_tag_links (project_tags (*))
                         )
                     )
@@ -125,7 +127,7 @@ export default function ResumePage() {
                     alt={`تصویر ${member.full_name}`}
                     loading="lazy"
                 />
-                <span>{member.full_name}</span>
+                <span>{language === 'fa' ? member.full_name : member.en_full_name}</span>
                 <button className={ResumePageComponentStyle.resumeButton}
                         type="button"
                         onClick={handleDownloadResume}
@@ -145,7 +147,7 @@ export default function ResumePage() {
                     </span>
                     <article className={ResumePageComponentStyle.aboutMeArticle}>
                         <span>{t('memberSlug.aboutMe')}</span>
-                        <span>{member.bio}</span>
+                        <span>{language === 'fa' ? member.bio : member.en_bio}</span>
                     </article>
                 </section>
                 <section className={ResumePageComponentStyle.aboutMeSection}>
@@ -187,7 +189,7 @@ export default function ResumePage() {
                                         loading="lazy"
                                     />
                                 )}
-                                <span>{experience.title}</span>
+                                <span>{language === 'fa' ? experience.title : experience.en_title}</span>
                             </div>
                         ))}
                     </article>
@@ -226,11 +228,11 @@ export default function ResumePage() {
                                         />
                                     )}
                                     <div className={ResumePageComponentStyle.projectInformationDiv}>
-                                        <span>{t('memberSlug.projectName')} {project.title}</span>
+                                        <span>{t('memberSlug.projectName')} {language === 'fa' ? project.title : project.en_title}</span>
                                         <span>{t('memberSlug.projectCreators')}</span>
                                         <div className={ResumePageComponentStyle.projectCreators}>
                                             {project.members?.map((creator) => (
-                                                <Link to={`/teamList/${creator.slug}`} key={creator.id}>{creator.full_name}</Link>
+                                                <Link to={`/teamList/${creator.slug}`} key={creator.id}>{language === 'fa' ? creator.full_name : creator.en_full_name}</Link>
                                             ))}
                                         </div>
                                         <span>{t('memberSlug.toolsUsed')}</span>

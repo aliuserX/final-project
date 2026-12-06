@@ -4,7 +4,7 @@ import MembersSectionComponent
 import HomepageDescriptionComponent
     from "../../components/homepage-description-component/homepageDescriptionComponent.tsx";
 
-function HomePage() {
+export default function HomePage() {
     return (
         <>
             <HeroSectionComponent />
@@ -13,5 +13,3 @@ function HomePage() {
         </>
     )
 }
-
-export default HomePage

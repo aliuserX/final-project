@@ -1,6 +1,7 @@
 import heroSectionComponentStyle from './heroSectionComponent.module.css'
 import rocket from '../../assets/images/rocket.png';
 import {useTranslation} from "../../lib/useTranslation.ts";
+import {Link} from "react-router-dom";
 
 export default function HeroSectionComponent() {
     const t = useTranslation();
@@ -17,9 +18,10 @@ export default function HeroSectionComponent() {
                         </svg>
                         {t('heroSection.projectsButtonText')}
                     </button>
-                    <button className={heroSectionComponentStyle.heroSectionViewButton}>
+                    <Link to="/teamList"
+                          className={heroSectionComponentStyle.heroSectionViewButton}>
                         {t('heroSection.contactButtonText')}
-                    </button>
+                    </Link>
                 </div>
             </article>
             <article className={heroSectionComponentStyle.heroSectionImage}>

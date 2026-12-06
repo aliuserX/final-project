@@ -6,14 +6,15 @@ import MemberSkeletonComponent
     from "../../skeleton-components/member-skeleton-component/MemberSkeletonComponent.tsx";
 import {Link} from "react-router-dom";
 import {useTranslation} from "../../lib/useTranslation.ts";
+import {useLanguage} from "../../lib/LanguageContext.tsx";
 
 
 export default function TeamListPage() {
     const [members, setMembers] = useState<MemberModel[]>([]);
     // const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
-
     const t = useTranslation();
+    const { language } = useLanguage();
 
     useEffect(() => {
         const getMembers = async () => {
@@ -48,8 +49,8 @@ export default function TeamListPage() {
                                     loading="lazy"
                                 />
                             </div>
-                            <span>{member.full_name}</span>
-                            <span>{member.role}</span>
+                            <span>{language === 'fa' ? member.full_name : member.en_full_name}</span>
+                            <span>{language === 'fa' ? member.role : member.en_role}</span>
                             <div className={TeamListPageComponentStyle.skillsDiv}>
                                 {member.member_skills?.map((item) =>
                                     item.skills ? (
