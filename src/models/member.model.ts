@@ -6,9 +6,12 @@ export interface MemberModel {
     team_id: string | null;
     slug: string;
     full_name: string;
+    en_full_name: string;
     role: string;
+    en_role: string;
     professional_title: string | null;
     bio: string | null;
+    en_bio: string | null;
     avatar_url: string ;
     resume_pdf_url: string | null;
     github_url: string | null;

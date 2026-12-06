@@ -77,6 +77,12 @@ select {
     --download-resume-color : white ;
     --section-span-svg-bg : #12A593;
     --project-card-bg :rgb(239 239 239 / 0.7);
+
+    --blog-card-bg :rgb(239 239 239 / 0.7);
+    --blog-more-button-color : #ffffff ;
+    --blog-more-button-background-color : #12A593;
+    --technical-decision-color : #a60000;
+    --technical-decision-background-color : #ffe0e0;
 }
 :root[data-theme='dark'] {
     --page-bg: #080a0c;
@@ -98,6 +104,13 @@ select {
     --download-resume-color : #ffffff ;
     --section-span-svg-bg : #12A593;
     --project-card-bg :rgb(55 55 55 / 50%);
+
+
+    --blog-card-bg :rgb(55 55 55 / 50%);
+    --blog-more-button-color : #12A593 ;
+    --blog-more-button-background-color : rgb(55 55 55 / 95%);
+    --technical-decision-color : #a60000;
+    --technical-decision-background-color : #ffe0e0;
 
 }
 @media (max-width: 767px) {

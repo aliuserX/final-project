@@ -7,7 +7,7 @@ const fa = {
 
     'heroSection.miniTitle' : 'اعتماد , اعتماد , اعتماد' ,
     'heroSection.text1' : 'اعتماد کن' ,
-    'heroSection.text2' : 'روژهتو تعریف کن و پرواز کن' ,
+    'heroSection.text2' : 'پروژه‌تو تعریف کن و پرواز کن' ,
     'heroSection.contactButtonText' : 'ارتباط با ما' ,
     'heroSection.projectsButtonText' : 'پروژه های ما' ,
 
@@ -31,6 +31,11 @@ const fa = {
     'memberSlug.myWritings' : 'نوشته های من',
     'memberSlug.projectCreators' : 'سازندگان پروژه:',
     'memberSlug.toolsUsed' : 'ابزار های استفاده شده:',
+
+    'blogPage.mainTitle' : 'نوشته های تیم',
+    'blogPage.moreButtonText' : 'مشاهده کل نوشته',
+    'blogPage.WrittenBy' : 'نوشته شده توسط:',
+
 
 
 
