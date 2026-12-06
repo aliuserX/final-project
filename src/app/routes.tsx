@@ -3,6 +3,7 @@ import HomePage from '../pages/homepage/Homepage';
 import App from "./App.tsx";
 import TeamListPage from "../pages/team-list-page/TeamListPage.tsx";
 import ResumePage from "../pages/resume-page/ResumePage.tsx";
+import BlogPage from "../pages/blog-page/BlogPage.tsx";
 
 
 export const router = createBrowserRouter([
@@ -22,6 +23,14 @@ export const router = createBrowserRouter([
                 path: "teamList/:memberSlug",
                 element: <ResumePage />,
             },
+            {
+                path: "/blog",
+                element: <BlogPage />,
+            },
+            // {
+            //     path: "/blog/:blogSlug",
+            //     element: <BlogPage />,
+            // },
         ]
     },
 ]);
