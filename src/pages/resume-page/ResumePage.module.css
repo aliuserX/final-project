@@ -1,0 +1,177 @@
+.resumeSectionStyle{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 15px;
+}
+.profileMemberDiv{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100% ;
+    height: fit-content;
+}
+.profileMemberDiv img{
+    width: 250px;
+    height: 250px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.bioMemberDiv{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.resumeButton{
+    width: 100%;
+    max-width: 200px;
+    border-radius: 10px;
+    border : 1px solid #12A593;
+    background-color: var(--download-resume-bg);
+    color: var(--download-resume-color);
+    height: 40px;
+    cursor: pointer;
+    margin-top: auto;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+.resumeButton:hover{
+    background-color:#12A593 ;
+    color: #ffffff !important;
+}
+.aboutMeSection{
+    width: 100%;
+    display: flex;
+    gap: 20px;
+    flex-shrink: 0;
+}
+.sectionSpanSvg{
+    border-radius: 5px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--section-span-svg-bg);
+    color: white;
+    flex-shrink: 0;
+}
+.aboutMeArticle{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    line-height: 2;
+}
+.aboutMeArticle > span:first-child{
+    font-weight: bold;
+    padding-top:5px ;
+}
+.skillsDiv{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.skillsDiv span{
+    padding: 5px 10px;
+    background-color: var(--skill-tag-background-color);
+    border-radius: 10px;
+    color: var(--skill-tag-color);
+}
+.coursesDiv{
+    width: 100%;
+    display: flex;
+    gap: 15px;
+    flex-shrink: 0;
+    align-items: center;
+}
+.coursesDiv img{
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+.mainProjectDiv{
+    display: grid;
+    width: 100%;
+    gap: 10px;
+    grid-template-columns: 1fr;
+}
+.projectDiv{
+    width: 100%;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    background-color: var(--project-card-bg);
+    position: relative;
+    color: black;
+}
+.projectDiv img{
+    width: 100%;
+    height: 150px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.openProjectButton{
+    padding: 0 10px;
+    height: 35px;
+    position: absolute;
+    top : 10px;
+    left: 10px;
+    background-color: rgb(255 255 255 / 0.3);
+    border: 1px solid rgb(255 255 255 / 0.5);
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
+    color: #080a0c;
+    font-size: 13px;
+}
+.projectCreators{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.projectCreators a{
+    padding: 0 10px;
+    background-color: var(--skill-tag-background-color);
+    border-radius: 10px;
+    color: var(--skill-tag-color);
+    text-decoration: none;
+}
+.projectInformationDiv{
+    display: flex;
+    width: 100%;
+    padding: 10px;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--text);
+}
+.projectInformationDiv > span:first-child{
+    font-weight: bold;
+}
+@media (min-width: 700px) {
+    .resumeSectionStyle {
+        grid-template-columns: auto 1fr;
+    }
+    .profileMemberDiv{
+        width: 250px;
+    }
+    .mainProjectDiv{
+        grid-template-columns: repeat(2 , 1fr);
+    }
+}

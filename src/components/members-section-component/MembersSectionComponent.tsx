@@ -4,11 +4,13 @@ import {useEffect, useState} from "react";
 import type {MemberModel} from "../../models/member.model.ts";
 import MemberSkeletonComponent
     from "../../skeleton-components/member-skeleton-component/MemberSkeletonComponent.tsx";
+import {useTranslation} from "../../lib/useTranslation.ts";
 export default function MembersSectionComponent() {
 
     const [members, setMembers] = useState<MemberModel[]>([]);
     // const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
+    const t = useTranslation();
 
     useEffect(() => {
         const getMembers = async () => {
@@ -29,7 +31,7 @@ export default function MembersSectionComponent() {
     return (
         <section className={MembersSectionComponentStyle.memberSection}>
             <div className={MembersSectionComponentStyle.memberSectionTitle}>
-                <span>اعضا تیم ما</span>
+                <span>{t('homepageMemberListTitle.title')}</span>
             </div>
             <div className={MembersSectionComponentStyle.memberSectionTitleMemberDiv}>
                 {loading ? (

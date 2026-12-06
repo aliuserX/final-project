@@ -21,6 +21,20 @@ const en = {
 
     'memberList.resumeButton' : 'View Resume',
 
+    'homepageMemberListTitle.title' : 'Team members',
+
+    'memberSlug.downloadResumeButton' : 'Download Resume',
+
+    'memberSlug.aboutMe' : 'About me',
+    'memberSlug.Skills' : 'Skills',
+    'memberSlug.experienceAndEducation' : 'Experience and education',
+    'memberSlug.portfolioPieces' : 'Portfolio pieces',
+    'memberSlug.projectName' : 'Project name:',
+    'memberSlug.projectDetails' : 'Project details',
+    'memberSlug.myWritings' : 'My writings',
+    'memberSlug.projectCreators' : 'Project creators:',
+    'memberSlug.toolsUsed' : 'Tools used:',
+
 
 
 } satisfies Record<keyof typeof fa, string>;

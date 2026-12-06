@@ -72,6 +72,11 @@ select {
 
     --skill-tag-color : black ;
     --skill-tag-background-color : rgb(225 225 225 / 0.7);
+
+    --download-resume-bg : #12A593 ;
+    --download-resume-color : white ;
+    --section-span-svg-bg : #12A593;
+    --project-card-bg :rgb(239 239 239 / 0.7);
 }
 :root[data-theme='dark'] {
     --page-bg: #080a0c;
@@ -88,6 +93,12 @@ select {
 
     --skill-tag-color : #12A593 ;
     --skill-tag-background-color : rgb(55 55 55 / 95%);
+
+    --download-resume-bg : transparent ;
+    --download-resume-color : #ffffff ;
+    --section-span-svg-bg : #12A593;
+    --project-card-bg :rgb(55 55 55 / 50%);
+
 }
 @media (max-width: 767px) {
     html {
