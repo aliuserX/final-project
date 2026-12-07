@@ -83,6 +83,8 @@ select {
     --blog-more-button-background-color : #12A593;
     --technical-decision-color : #a60000;
     --technical-decision-background-color : #ffe0e0;
+
+    --common-card-bg-color : rgb(225 225 225 / 0.7);
 }
 :root[data-theme='dark'] {
     --page-bg: #080a0c;
@@ -111,6 +113,9 @@ select {
     --blog-more-button-background-color : rgb(55 55 55 / 95%);
     --technical-decision-color : #a60000;
     --technical-decision-background-color : #ffe0e0;
+
+    --common-card-bg-color : rgb(55 55 55 / 50%);
+
 
 }
 @media (max-width: 767px) {
