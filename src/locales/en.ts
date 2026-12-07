@@ -2,6 +2,7 @@ import type fa from './fa';
 
 const en = {
     'nav.title': 'Rocket Team',
+    'nav.primary': 'Primary navigation',
     'nav.home': 'Home',
     'nav.members': 'Members',
     'nav.projects': 'Projects',

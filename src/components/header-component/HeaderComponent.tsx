@@ -38,7 +38,7 @@ export default function HeaderComponent() {
                     </svg>
                     {t('nav.title')}
                 </Link>
-                <div className={HeaderComponentStyle.headerMenuButtonsDiv}>
+                <nav aria-label={t('nav.primary')} className={HeaderComponentStyle.headerMenuButtonsDiv}>
                     <NavLink
                         to="/"
                         end
@@ -62,7 +62,7 @@ export default function HeaderComponent() {
                         }>
                         {t('nav.blog')}
                     </NavLink>
-                </div>
+                </nav>
                 <div className={HeaderComponentStyle.headerActionButtonsDiv}>
                     <button
                         type="button"

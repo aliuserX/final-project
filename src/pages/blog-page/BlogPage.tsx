@@ -6,6 +6,7 @@ import type {PostTagModel} from "../../models/postTag.model.ts";
 import {useTranslation} from "../../lib/useTranslation.ts";
 import {useLanguage} from "../../lib/LanguageContext.tsx";
 import {Link} from "react-router-dom";
+import {usePageMeta} from "../../lib/usePageMeta.ts";
 
 type PostRow = Omit<PostModel, "author" | "tags"> & {
     members: NonNullable<PostModel["author"]> | NonNullable<PostModel["author"]>[] | null;
@@ -20,6 +21,7 @@ export default function BlogPage() {
     const [error, setError] = useState<string | null>(null);
     const t = useTranslation();
     const { language } = useLanguage();
+    usePageMeta(t('blogPage.mainTitle'), 'مقاله‌ها و نوشته‌های اعضای تیم راکت درباره توسعه نرم‌افزار و طراحی رابط کاربری.');
 
     useEffect(() => {
         let cancelled = false;
@@ -65,10 +67,10 @@ export default function BlogPage() {
 
     return (
         <section className={BlogPageComponentStyle.blogSectionStyle}>
-            <span className={BlogPageComponentStyle.blogPageTitle}>{t('blogPage.mainTitle')}</span>
+            <h1 className={BlogPageComponentStyle.blogPageTitle}>{t('blogPage.mainTitle')}</h1>
             {posts.map((post) => (
                 <article key={post.id} className={BlogPageComponentStyle.blogArticleStyle}>
-                    <span>{language === 'fa' ? post.title : post.en_title}</span>
+                    <h2>{language === 'fa' ? post.title : post.en_title}</h2>
                     <span>{language === 'fa' ? post.summary : post.en_summary}</span>
                     <div className={BlogPageComponentStyle.blogInformationStyle}>
                         <span>

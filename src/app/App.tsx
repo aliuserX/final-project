@@ -7,9 +7,10 @@ import MobileHeaderComponent from "../components/mobile-header-component/MobileH
 export default function App() {
     return (
         <>
+            <a className="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
             <HeaderComponent />
             <MobileHeaderComponent />
-            <main className={AppStyle['main']}>
+            <main id="main-content" className={AppStyle['main']}>
                 <Outlet />
             </main>
 

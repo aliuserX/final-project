@@ -1,5 +1,6 @@
 const fa = {
     'nav.title': 'تیم راکت',
+    'nav.primary': 'ناوبری اصلی',
     'nav.home': 'خانه',
     'nav.members': 'اعضا',
     'nav.projects': 'پروژه ها',
