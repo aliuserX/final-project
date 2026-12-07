@@ -122,3 +122,23 @@ select {
         display: none;
     }
 }
+.skip-link {
+    position: fixed;
+    z-index: 1000;
+    top: 0.5rem;
+    inset-inline-start: 0.5rem;
+    padding: 0.75rem 1rem;
+    transform: translateY(-160%);
+    border-radius: 0.5rem;
+    background: var(--page-bg);
+    color: var(--text);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+:focus-visible {
+    outline: 3px solid #12a593;
+    outline-offset: 3px;
+}
