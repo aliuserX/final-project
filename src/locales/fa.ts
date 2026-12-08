@@ -43,7 +43,14 @@ const fa = {
 
     'projectList.projectListTitle' : 'لیست پروژه ها',
 
-
+    'projectDetail.projectName' : 'نام پروژه:',
+    'projectDetail.toolsUsed' : 'ابزار های استفاده شده:',
+    'projectDetail.projectCreators' : 'سازندگان پروژه:',
+    'projectDetail.mainProblem' : 'مسئله اصلی پروژه چی بود؟',
+    'projectDetail.ourSolution' : 'راه حلمون چی بوده؟',
+    'projectDetail.weLearn' : 'چیا یاد گرفتیم؟',
+    'projectDetail.GitHubLink' : 'لینک گیت پروژه',
+    'projectDetail.liveSite' : 'مشاهده سایت زنده',
 
 
 
