@@ -58,6 +58,8 @@ const fa = {
     'NotFoundPage.backTHome' : 'بازگشت به خانه',
     'NotFoundPage.personNotFound' : 'فرد مورد نظر پیدا نشد',
     'NotFoundPage.BackToMembers' : 'بازگشت به لیست اعضا',
+    'NotFoundPage.projectNotFound' : 'پروژه مورد نظر پیدا نشد',
+    'NotFoundPage.BackToProjectList' : 'بازگشت به لیست پروژه ها',
 
     'ErrorPage.error' : 'خطا',
     'ErrorPage.errorMessage' : 'عملیات با خطا مواجه شده است',

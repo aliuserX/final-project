@@ -60,6 +60,8 @@ const en = {
     'NotFoundPage.backTHome' : 'Back to Home',
     'NotFoundPage.personNotFound' : 'The requested person was not found',
     'NotFoundPage.BackToMembers' : 'Back to Members',
+    'NotFoundPage.projectNotFound' : 'Project not found',
+    'NotFoundPage.BackToProjectList' : 'Back to Projects',
 
     'ErrorPage.error' : 'Error',
     'ErrorPage.errorMessage' : 'The operation failed',
