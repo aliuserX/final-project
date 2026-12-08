@@ -62,6 +62,8 @@ const en = {
     'NotFoundPage.BackToMembers' : 'Back to Members',
     'NotFoundPage.projectNotFound' : 'Project not found',
     'NotFoundPage.BackToProjectList' : 'Back to Projects',
+    'NotFoundPage.blogNotFound' : 'Blog not found',
+    'NotFoundPage.BackToBlogList' : 'Back to Blogs',
 
     'ErrorPage.error' : 'Error',
     'ErrorPage.errorMessage' : 'The operation failed',

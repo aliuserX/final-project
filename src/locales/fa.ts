@@ -60,6 +60,8 @@ const fa = {
     'NotFoundPage.BackToMembers' : 'بازگشت به لیست اعضا',
     'NotFoundPage.projectNotFound' : 'پروژه مورد نظر پیدا نشد',
     'NotFoundPage.BackToProjectList' : 'بازگشت به لیست پروژه ها',
+    'NotFoundPage.blogNotFound' : 'وبلاگ مورد نظر پیدا نشد',
+    'NotFoundPage.BackToBlogList' : 'بازگشت به لیست وبلاگ ها',
 
     'ErrorPage.error' : 'خطا',
     'ErrorPage.errorMessage' : 'عملیات با خطا مواجه شده است',
