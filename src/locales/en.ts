@@ -40,6 +40,12 @@ const en = {
     'blogPage.moreButtonText' : 'View all note',
     'blogPage.WrittenBy' : 'Written by:',
 
+    'searchPanel.search' : 'search',
+    'searchPanel.filterByMemberName' : 'Filter by member name',
+    'searchPanel.filterByTool' : 'Filter by tool',
+
+    'projectList.projectListTitle' : 'Project list',
+
 
 
 } satisfies Record<keyof typeof fa, string>;

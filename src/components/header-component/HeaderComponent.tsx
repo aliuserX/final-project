@@ -54,7 +54,13 @@ export default function HeaderComponent() {
                         }>
                         {t('nav.members')}
                     </NavLink>
-                    <Link to="/teamList">{t('nav.projects')}</Link>
+                    <NavLink
+                        to="/projectList"
+                        className={({ isActive }) =>
+                            isActive ? HeaderComponentStyle.activeHeaderActionButton : ""
+                        }>
+                        {t('nav.projects')}
+                    </NavLink>
                     <NavLink
                         to="/blog"
                         className={({ isActive }) =>

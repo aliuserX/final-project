@@ -37,6 +37,12 @@ const fa = {
     'blogPage.moreButtonText' : 'مشاهده کل نوشته',
     'blogPage.WrittenBy' : 'نوشته شده توسط:',
 
+    'searchPanel.search' : 'جستجو',
+    'searchPanel.filterByMemberName' : 'فیلتر بر اساس نام اعضا',
+    'searchPanel.filterByTool' : 'فیلتر بر اساس ابزار',
+
+    'projectList.projectListTitle' : 'لیست پروژه ها',
+
 
 
 

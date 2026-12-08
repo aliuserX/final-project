@@ -257,6 +257,13 @@ export default function ResumePage() {
                     </span>
                     <article className={ResumePageComponentStyle.aboutMeArticle}>
                         <span>{t('memberSlug.myWritings')}</span>
+                        <div className={ResumePageComponentStyle.noteDiv}>
+                            <div className={ResumePageComponentStyle.headerNoteDiv}>
+                                <span>چرا ریعکت روتر ؟</span>
+                                <button>{t('blogPage.moreButtonText')}</button>
+                            </div>
+                            <span>بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین </span>
+                        </div>
                     </article>
                 </section>
             </div>
