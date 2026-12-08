@@ -23,6 +23,7 @@ const fa = {
     'memberList.resumeButton' : 'مشاهده رزومه',
 
     'memberSlug.downloadResumeButton' : 'دانلود رزومه',
+    'memberSlug.Collaboration' : 'آماده همکاری',
     'memberSlug.aboutMe' : 'درباره من',
     'memberSlug.Skills' : 'مهارت ها',
     'memberSlug.experienceAndEducation' : 'سوابق و آموزش',
@@ -55,6 +56,17 @@ const fa = {
     'NotFoundPage.sorry' : 'متاسفیم',
     'NotFoundPage.notFound' : 'همچین صفحه ای پیدا نشد',
     'NotFoundPage.backTHome' : 'بازگشت به خانه',
+    'NotFoundPage.personNotFound' : 'فرد مورد نظر پیدا نشد',
+    'NotFoundPage.BackToMembers' : 'بازگشت به لیست اعضا',
+    'NotFoundPage.projectNotFound' : 'پروژه مورد نظر پیدا نشد',
+    'NotFoundPage.BackToProjectList' : 'بازگشت به لیست پروژه ها',
+    'NotFoundPage.blogNotFound' : 'وبلاگ مورد نظر پیدا نشد',
+    'NotFoundPage.BackToBlogList' : 'بازگشت به لیست وبلاگ ها',
+
+    'ErrorPage.error' : 'خطا',
+    'ErrorPage.errorMessage' : 'عملیات با خطا مواجه شده است',
+
+
 
 
 
