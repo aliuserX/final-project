@@ -1,0 +1,109 @@
+.skeleton {
+    --skeleton-base: #e5e5e5;
+    --skeleton-light: #ffffff;
+}
+
+.skeletonLine,
+.skeletonTag,
+.skeletonMember,
+.skeletonButton,
+.skeletonImage {
+    display: block;
+    background: linear-gradient(
+            100deg,
+            var(--skeleton-base) 25%,
+            var(--skeleton-light) 50%,
+            var(--skeleton-base) 75%
+    );
+    background-size: 200% 100%;
+    animation: projectSkeletonShimmer 1.5s ease-in-out infinite;
+}
+
+.skeletonLine {
+    height: 14px;
+    width: 100%;
+    border-radius: 5px;
+}
+
+.skeletonTitle {
+    width: 75%;
+    height: 18px;
+    margin: 2px 0;
+}
+
+.skeletonLabel {
+    width: 38%;
+    height: 13px;
+    margin-top: 15px;
+}
+
+.skeletonTag {
+    height: 30px;
+    border-radius: 10px;
+}
+
+.skeletonMember {
+    width: 55%;
+    height: 30px;
+    border-radius: 10px;
+}
+
+.skeletonMember:nth-child(2) {
+    width: 68%;
+}
+
+.skeletonButton {
+    width: 86px;
+    height: 32px;
+    border-radius: 7px;
+    flex-shrink: 0;
+}
+
+.skeletonButtonGrow {
+    width: auto;
+    flex: 1;
+}
+
+.skeletonImage {
+    width: 100%;
+    height: 280px;
+    border-radius: 7px;
+}
+
+.skeletonContentCard {
+    min-height: 140px;
+}
+
+.skeletonHeading {
+    width: 135px;
+    height: 16px;
+}
+
+.skeletonParagraph {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.skeletonParagraph .skeletonLine {
+    height: 12px;
+}
+
+.skeletonShortLine {
+    width: 65%;
+}
+
+@keyframes projectSkeletonShimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeletonLine,
+    .skeletonTag,
+    .skeletonMember,
+    .skeletonButton,
+    .skeletonImage {
+        animation: none;
+    }
+}
