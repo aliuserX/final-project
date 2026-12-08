@@ -8,6 +8,13 @@ import type {ProjectModel} from "../../models/project.model.ts";
 import type {ProjectTagModel} from "../../models/projectTag.model.ts";
 import {useLanguage} from "../../lib/LanguageContext.tsx";
 import {usePageMeta} from "../../lib/usePageMeta.ts";
+import type { PostModel } from '../../models/post.model';
+
+type MemberPost = Pick<
+    PostModel,
+    'id' | 'slug' | 'title' | 'en_title' | 'summary' | 'en_summary'
+>;
+
 type ProjectRow = Omit<ProjectModel, "members" | "tags"> & {
     project_members: {
         members: Pick<MemberModel, "id" | "slug" | "full_name" | "en_full_name"> | null;
@@ -28,6 +35,7 @@ export default function ResumePage() {
     const [error, setError] = useState<string | null>(null);
     const t = useTranslation();
     const { language } = useLanguage();
+    const [posts, setPosts] = useState<MemberPost[]>([]);
     usePageMeta(member ? (language === 'fa' ? member.full_name : member.en_full_name) : 'رزومه اعضا', member?.bio ?? 'رزومه، مهارت‌ها و نمونه‌کارهای اعضای تیم راکت.');
 
     useEffect(() => {
@@ -40,6 +48,7 @@ export default function ResumePage() {
             setLoading(true);
             setError(null);
             setMember(null);
+            setPosts([]);
 
             const { data, error } = await supabase
                 .from("members")
@@ -65,6 +74,19 @@ export default function ResumePage() {
                 setError(error.message);
             } else if (data) {
                 const row = data as MemberRow;
+
+                const { data: memberPosts, error: postsError } = await supabase
+                    .from('posts')
+                    .select('id, slug, title, en_title, summary, en_summary')
+                    .eq('author_member_id', row.id);
+
+                if (postsError) {
+                    setError(postsError.message);
+                    setLoading(false);
+                    return;
+                } else {
+                    setPosts(memberPosts ?? []);
+                }
 
                 const projects: ProjectModel[] = row.project_members.flatMap(({ projects: project }) => {
                     if (!project) return [];
@@ -117,6 +139,13 @@ export default function ResumePage() {
         link.click();
         link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
+    const truncateText = (text: string | null | undefined, maxLength = 110) => {
+        const value = text ?? '';
+        return value.length > maxLength
+            ? `${value.slice(0, maxLength)}...`
+            : value;
     };
 
     return (
@@ -254,13 +283,20 @@ export default function ResumePage() {
                     </span>
                     <article className={ResumePageComponentStyle.aboutMeArticle}>
                         <span>{t('memberSlug.myWritings')}</span>
-                        <div className={ResumePageComponentStyle.noteDiv}>
-                            <div className={ResumePageComponentStyle.headerNoteDiv}>
-                                <span>چرا ریعکت روتر ؟</span>
-                                <button>{t('blogPage.moreButtonText')}</button>
+                        {posts.map((post) => (
+                            <div className={ResumePageComponentStyle.noteDiv}
+                                 key={post.id}>
+                                <div className={ResumePageComponentStyle.headerNoteDiv}>
+                                    <span>{language === 'fa' ? post.title : post.en_title}</span>
+                                    <Link to={`/blog/${post.slug}`}>
+                                        {t('blogPage.moreButtonText')}
+                                    </Link>
+                                </div>
+                                <span>
+                                    {truncateText(language === 'fa' ? post.summary : post.en_summary)}
+                                </span>
                             </div>
-                            <span>بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین </span>
-                        </div>
+                        ))}
                     </article>
                 </section>
             </div>
