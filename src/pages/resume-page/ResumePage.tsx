@@ -321,7 +321,7 @@ export default function ResumePage() {
                         <div className={ResumePageComponentStyle.mainProjectDiv}>
                             {member.projects?.map((project) => (
                                 <div key={project.id} className={ResumePageComponentStyle.projectDiv}>
-                                    {project.live_site_url && (
+                                    {project.slug && (
                                         <Link to={`/projectList/${project.slug}`}
                                             className={ResumePageComponentStyle.openProjectButton}
                                         >
