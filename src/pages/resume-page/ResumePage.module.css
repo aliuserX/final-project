@@ -75,11 +75,13 @@
     position: relative;
     font-size: 14px;
 }
+.profileContactButton svg{
+    flex-shrink: 0;
+}
 .profileContactButtonText{
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    direction: ltr;
 }
 .aboutMeSection{
     width: 100%;
