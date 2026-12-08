@@ -9,6 +9,8 @@ import type {ProjectTagModel} from "../../models/projectTag.model.ts";
 import {useLanguage} from "../../lib/LanguageContext.tsx";
 import {usePageMeta} from "../../lib/usePageMeta.ts";
 import type { PostModel } from '../../models/post.model';
+import ResumePageSkeleton
+    from "../../skeleton-components/resume-page-skeleton-component/resumePageSkeletonComponent.tsx";
 
 type MemberPost = Pick<
     PostModel,
@@ -114,7 +116,7 @@ export default function ResumePage() {
         getMember();
     }, [memberSlug]);
 
-    if (loading) return <p>در حال بارگذاری...</p>;
+    if (loading) return <ResumePageSkeleton />;
     if (error) return <p>خطا: {error}</p>;
     if (!member) return <p>عضو پیدا نشد.</p>;
 
