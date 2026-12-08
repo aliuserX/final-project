@@ -6,7 +6,7 @@
     flex-direction: column;
     gap: 20px;
 }
-.HomepageDescriptionComponentStyle span:first-child{
+.HomepageDescriptionComponentStyle h2:first-child{
     font-weight: bold;
     font-size: 18px;
 }
