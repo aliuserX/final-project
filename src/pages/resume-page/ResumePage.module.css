@@ -2,7 +2,7 @@
     width: 100%;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 30px;
     padding: 20px 15px;
 }
 .profileMemberDiv{
@@ -10,7 +10,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 15px;
     width: 100% ;
     height: fit-content;
 }
@@ -22,6 +22,8 @@
 }
 .profileMemberDiv h1{
     font-size: 14px;
+    margin: 0;
+    padding: 0;
 }
 .bioMemberDiv{
     width: 100%;
@@ -31,23 +33,53 @@
 }
 .resumeButton{
     width: 100%;
-    max-width: 200px;
+    max-width: 250px;
     border-radius: 10px;
     border : 1px solid #12A593;
     background-color: var(--download-resume-bg);
     color: var(--download-resume-color);
-    height: 40px;
+    height: 50px;
     cursor: pointer;
     margin-top: auto;
     text-decoration: none;
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 7px;
+    position: relative;
+    padding: 0 15px;
+    font-size: 14px;
 }
 .resumeButton:hover{
     background-color:#12A593 ;
     color: #ffffff !important;
+}
+.mainProfileContactDiv{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 250px;
+}
+.profileContactButton{
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background-color: var(--common-card-bg-color);
+    border: 0;
+    color: var(--text);
+    border-radius: 7px;
+    cursor: pointer;
+    height: 50px;
+    padding: 0 15px;
+    position: relative;
+    font-size: 14px;
+}
+.profileContactButtonText{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 .aboutMeSection{
     width: 100%;
@@ -189,8 +221,9 @@
     flex: 1;
     font-weight: bold;
     font-size: 14px;
+    color: #12a593;
 }
-.headerNoteDiv button{
+.headerNoteDiv a{
     flex-shrink: 0;
     padding: 3px 10px;
     width: fit-content;
@@ -201,6 +234,7 @@
     color: var(--blog-more-button-color);
     border: 0;
     cursor: pointer;
+    text-decoration: none;
 }
 @media (min-width: 700px) {
     .resumeSectionStyle {
