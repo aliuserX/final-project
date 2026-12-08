@@ -55,6 +55,10 @@ const en = {
     'projectDetail.GitHubLink' : 'Project GitHub link',
     'projectDetail.liveSite' : 'View the live site',
 
+    'NotFoundPage.sorry' : 'We’re sorry',
+    'NotFoundPage.notFound' : 'We couldn’t find that page',
+    'NotFoundPage.backTHome' : 'Back to Home',
+
 
 } satisfies Record<keyof typeof fa, string>;
 

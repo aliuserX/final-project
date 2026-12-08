@@ -7,6 +7,8 @@
 .blogPageTitle{
     font-weight: bold;
     font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
 }
 .blogArticleStyle{
     width: 100%;
@@ -18,8 +20,11 @@
     background-color: var(--blog-card-bg);
     position: relative;
 }
-.blogArticleStyle > span:first-child{
+.blogArticleStyle > h2{
     font-weight: bold;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 .blogInformationStyle{
     width: 100%;

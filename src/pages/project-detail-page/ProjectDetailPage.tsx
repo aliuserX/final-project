@@ -5,6 +5,7 @@ import type {ProjectModel} from "../../models/project.model.ts";
 import {Link, useParams} from "react-router-dom";
 import {useEffect, useState} from "react";
 import {supabase} from "../../lib/supabase.ts";
+import ProjectDetailPageSkeletonComponent from '../../skeleton-components/project-detail-page-skeleton-component/ProjectDetailPageSkeletonComponent.tsx'
 
 type ProjectRow = Omit<ProjectModel, 'members' | 'tags'> & {
     project_members: {
@@ -18,49 +19,68 @@ type ProjectRow = Omit<ProjectModel, 'members' | 'tags'> & {
 export default function ProjectDetailPage() {
     const t = useTranslation();
     const { language } = useLanguage();
-    const { slug } = useParams<{ slug: string }>();
-    const [project, setProject] = useState<ProjectModel | null>(null);
     const { projectSlug } = useParams<{ projectSlug: string }>();
+    const [project, setProject] = useState<ProjectModel | null>(null);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
 
 
     useEffect(() => {
-        if (!projectSlug) return;
+        if (!projectSlug) {
+            setLoading(false);
+            return;
+        }
 
         const getProject = async () => {
-            const { data, error } = await supabase
-                .from('projects')
-                .select(`
-                *,
-                project_members (members (id, slug, full_name, en_full_name)),
-                project_tag_links (project_tags (id, name, slug, created_at))
-            `)
-                .eq('slug', projectSlug)
-                .maybeSingle();
+            setLoading(true);
+            setError(null);
 
-            if (error) {
-                console.error('خطا در دریافت پروژه:', error.message);
-                return;
+            try {
+                const { data, error: supabaseError } = await supabase
+                    .from('projects')
+                    .select(`
+                        *,
+                        project_members (members (id, slug, full_name, en_full_name)),
+                        project_tag_links (project_tags (id, name, slug, created_at))
+                    `)
+                    .eq('slug', projectSlug)
+                    .maybeSingle();
+
+                if (supabaseError) {
+                    console.error('خطا در دریافت پروژه:', supabaseError.message);
+                    setError(supabaseError.message);
+                    return;
+                }
+
+                if (!data) {
+                    console.warn('پروژه‌ای با این اسلاگ پیدا نشد:', projectSlug);
+                    setProject(null);
+                    return;
+                }
+
+                const row = data as unknown as ProjectRow;
+                const { project_members, project_tag_links, ...projectFields } = row;
+                const result: ProjectModel = {
+                    ...projectFields,
+                    members: project_members.flatMap(({ members }) => members ? [members] : []),
+                    tags: project_tag_links.flatMap(({ project_tags }) => project_tags ? [project_tags] : []),
+                };
+
+                setProject(result);
+            } catch (err: any) {
+                console.error('خطای غیرمنتظره:', err);
+                setError(err.message || 'خطای غیرمنتظره رخ داد.');
+            } finally {
+                setLoading(false);
             }
-
-            if (!data) {
-                console.warn('پروژه‌ای با این اسلاگ پیدا نشد:', slug);
-                setProject(null);
-                return;
-            }
-
-            const row = data as unknown as ProjectRow;
-            const { project_members, project_tag_links, ...projectFields } = row;
-            const result: ProjectModel = {
-                ...projectFields,
-                members: project_members.flatMap(({ members }) => members ? [members] : []),
-                tags: project_tag_links.flatMap(({ project_tags }) => project_tags ? [project_tags] : []),
-            };
-
-            setProject(result);
         };
 
         void getProject();
-    }, [slug]);
+    }, [projectSlug]);
+
+    if (loading) return <ProjectDetailPageSkeletonComponent />;
+    if (error) return <p>خطا: {error}</p>;
+    if (!project) return <p>پروژه‌ای پیدا نشد.</p>;
 
     return (
         <section className={ProjectDetailPageComponentStyle.projectDetailSectionStyle}>

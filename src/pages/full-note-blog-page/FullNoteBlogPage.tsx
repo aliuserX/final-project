@@ -4,6 +4,7 @@ import type { PostModel } from '../../models/post.model.ts';
 import { supabase } from '../../lib/supabase.ts';
 import { useLanguage } from '../../lib/LanguageContext.tsx';
 import { usePageMeta } from '../../lib/usePageMeta.ts';
+import styles from './FullNoteBlogPage.module.css';
 
 export default function FullNoteBlogPage() {
     const { blogSlug } = useParams<{ blogSlug: string }>();
@@ -49,14 +50,14 @@ export default function FullNoteBlogPage() {
     usePageMeta(title, summary ?? undefined);
 
     if (loading) return <p role="status">در حال بارگذاری نوشته...</p>;
-    if (error || !post) return <main><h1>نوشته پیدا نشد</h1><Link to="/blog">بازگشت به وبلاگ</Link></main>;
+    if (error || !post) return <section className={styles.articlePage}><h1>نوشته پیدا نشد</h1><Link to="/blog">بازگشت به وبلاگ</Link></section>;
 
     const body = language === 'fa' ? post.body : post.en_body;
     const author = language === 'fa' ? post.author?.full_name : post.author?.en_full_name;
 
     return (
-        <article>
-            <header>
+        <article className={styles.articlePage}>
+            <header className={styles.articleHeader}>
                 <h1>{title}</h1>
                 {summary && <p>{summary}</p>}
                 <p>
