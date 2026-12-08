@@ -46,6 +46,14 @@ const en = {
 
     'projectList.projectListTitle' : 'Project list',
 
+    'projectDetail.projectName' : 'Project name:',
+    'projectDetail.toolsUsed' : 'Tools used:',
+    'projectDetail.projectCreators' : 'Project creators:',
+    'projectDetail.mainProblem' : 'What was the main problem of the project?',
+    'projectDetail.ourSolution' : 'What was our solution?',
+    'projectDetail.weLearn' : 'What did we learn?',
+    'projectDetail.GitHubLink' : 'Project GitHub link',
+    'projectDetail.liveSite' : 'View the live site',
 
 
 } satisfies Record<keyof typeof fa, string>;

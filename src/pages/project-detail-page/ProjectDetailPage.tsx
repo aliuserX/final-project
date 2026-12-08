@@ -1,0 +1,135 @@
+import ProjectDetailPageComponentStyle from './ProjectDetailPage.module.css'
+import {useTranslation} from "../../lib/useTranslation.ts";
+import {useLanguage} from "../../lib/LanguageContext.tsx";
+import type {ProjectModel} from "../../models/project.model.ts";
+import {Link, useParams} from "react-router-dom";
+import {useEffect, useState} from "react";
+import {supabase} from "../../lib/supabase.ts";
+
+type ProjectRow = Omit<ProjectModel, 'members' | 'tags'> & {
+    project_members: {
+        members: NonNullable<ProjectModel['members']>[number] | null;
+    }[];
+    project_tag_links: {
+        project_tags: NonNullable<ProjectModel['tags']>[number] | null;
+    }[];
+};
+
+export default function ProjectDetailPage() {
+    const t = useTranslation();
+    const { language } = useLanguage();
+    const { slug } = useParams<{ slug: string }>();
+    const [project, setProject] = useState<ProjectModel | null>(null);
+    const { projectSlug } = useParams<{ projectSlug: string }>();
+
+
+    useEffect(() => {
+        if (!projectSlug) return;
+
+        const getProject = async () => {
+            const { data, error } = await supabase
+                .from('projects')
+                .select(`
+                *,
+                project_members (members (id, slug, full_name, en_full_name)),
+                project_tag_links (project_tags (id, name, slug, created_at))
+            `)
+                .eq('slug', projectSlug)
+                .maybeSingle();
+
+            if (error) {
+                console.error('خطا در دریافت پروژه:', error.message);
+                return;
+            }
+
+            if (!data) {
+                console.warn('پروژه‌ای با این اسلاگ پیدا نشد:', slug);
+                setProject(null);
+                return;
+            }
+
+            const row = data as unknown as ProjectRow;
+            const { project_members, project_tag_links, ...projectFields } = row;
+            const result: ProjectModel = {
+                ...projectFields,
+                members: project_members.flatMap(({ members }) => members ? [members] : []),
+                tags: project_tag_links.flatMap(({ project_tags }) => project_tags ? [project_tags] : []),
+            };
+
+            setProject(result);
+        };
+
+        void getProject();
+    }, [slug]);
+
+    return (
+        <section className={ProjectDetailPageComponentStyle.projectDetailSectionStyle}>
+            <article className={ProjectDetailPageComponentStyle.creatorsSectionStyle}>
+                <span className={ProjectDetailPageComponentStyle.projectTitle}>{t('projectDetail.projectName')} {language === 'fa' ? project?.title : project?.en_title}</span>
+                <span className={ProjectDetailPageComponentStyle.creatorsTitles}>{t('projectDetail.toolsUsed')}</span>
+                <div className={ProjectDetailPageComponentStyle.creatorsToolsDiv}>
+                    {project?.tags?.map((tag) => (
+                        <span key={tag.id}>{tag.name}</span>
+                    ))}
+                </div>
+                <span className={ProjectDetailPageComponentStyle.creatorsTitles}>{t('projectDetail.projectCreators')}</span>
+                <div className={ProjectDetailPageComponentStyle.creatorsMemberDiv}>
+                    {project?.members?.map((member) => (
+                        <Link to={`/teamList/${member.slug}`} key={member.id}>
+                            {language === 'fa'
+                                ? member.full_name
+                                : member.en_full_name ?? member.full_name}
+                        </Link>
+                    ))}
+                </div>
+                <div className={ProjectDetailPageComponentStyle.projectDetailButtonsDiv}>
+                    {project?.live_site_url && (
+                        <a
+                            className={ProjectDetailPageComponentStyle.projectLiveButton}
+                            href={project.live_site_url.startsWith('http')
+                                ? project.live_site_url
+                                : `https://${project.live_site_url}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {t('projectDetail.liveSite')}
+                        </a>
+                    )}
+                    {project?.github_repo_url && (
+                        <a
+                            className={ProjectDetailPageComponentStyle.projectGitLinkButton}
+                            href={project.github_repo_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {t('projectDetail.GitHubLink')}
+                        </a>
+                    )}
+                </div>
+            </article>
+            <article className={ProjectDetailPageComponentStyle.projectDetailArticleStyle}>
+                {project?.thumbnail_url && (
+                    <img
+                        src={supabase.storage
+                            .from('projects-image')
+                            .getPublicUrl(project.thumbnail_url).data.publicUrl}
+                        alt={`تصویر ${language === 'fa' ? project.title : project.en_title}`}
+                        loading="lazy"
+                    />
+                )}
+                <div className={ProjectDetailPageComponentStyle.projectDetailArticleDivStyle}>
+                    <span>{t('projectDetail.mainProblem')}</span>
+                    <span>{language === 'fa' ? project?.problem : project?.en_problem}</span>
+                </div>
+                <div className={ProjectDetailPageComponentStyle.projectDetailArticleDivStyle}>
+                    <span>{t('projectDetail.ourSolution')}</span>
+                    <span>{language === 'fa' ? project?.solution : project?.en_solution}</span>
+                </div>
+                <div className={ProjectDetailPageComponentStyle.projectDetailArticleDivStyle}>
+                    <span>{t('projectDetail.weLearn')}</span>
+                    <span>{language === 'fa' ? project?.learnings : project?.en_learnings}</span>
+                </div>
+            </article>
+        </section>
+    )
+}
