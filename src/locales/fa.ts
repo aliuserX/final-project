@@ -52,6 +52,12 @@ const fa = {
     'projectDetail.GitHubLink' : 'لینک گیت پروژه',
     'projectDetail.liveSite' : 'مشاهده سایت زنده',
 
+    'NotFoundPage.sorry' : 'متاسفیم',
+    'NotFoundPage.notFound' : 'همچین صفحه ای پیدا نشد',
+    'NotFoundPage.backTHome' : 'بازگشت به خانه',
+
+
+
 
 
 } as const;
