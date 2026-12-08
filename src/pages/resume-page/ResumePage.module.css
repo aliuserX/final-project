@@ -35,7 +35,7 @@
     width: 100%;
     max-width: 250px;
     border-radius: 10px;
-    border : 1px solid #12A593;
+    border : 2px solid #12A593;
     background-color: var(--download-resume-bg);
     color: var(--download-resume-color);
     height: 50px;
@@ -75,11 +75,24 @@
     position: relative;
     font-size: 14px;
 }
+.readyToCollaborateStyle{
+    border: 2px solid #0095DA;
+}
+.profileContactButton svg{
+    flex-shrink: 0;
+}
 .profileContactButtonText{
+    text-overflow: ellipsis;
+    overflow: hidden;
+    direction: ltr;
+    text-wrap: nowrap;
+}
+.profileContactButtonTextAbsolute{
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    font-weight: bold;
 }
 .aboutMeSection{
     width: 100%;
@@ -161,8 +174,8 @@
     padding: 0 10px;
     height: 35px;
     position: absolute;
-    top : 10px;
-    left: 10px;
+    inset-inline-end: 10px;
+    inset-block-start: 10px;
     background-color: rgb(255 255 255 / 0.3);
     border: 1px solid rgb(255 255 255 / 0.5);
     border-radius: 10px;
