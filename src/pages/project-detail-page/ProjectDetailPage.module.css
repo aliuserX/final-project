@@ -1,0 +1,131 @@
+.projectDetailSectionStyle{
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+.projectDetailArticleStyle{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.projectDetailArticleStyle img{
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+.projectDetailArticleDivStyle{
+    background-color: var(--common-card-bg-color);
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+    border-radius: 7px;
+    line-height: 2;
+}
+.projectDetailArticleDivStyle > span:first-child{
+    font-weight: bold;
+    font-size: 15px;
+    color: #12a593;
+}
+.creatorsSectionStyle{
+    width: 100%;
+    padding: 15px 10px;
+    background-color: var(--common-card-bg-color);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 7px;
+    height: fit-content;
+}
+.creatorsTitles{
+    margin-top:15px ;
+    font-size: 13px;
+    font-weight: bold;
+    color: #12A593 ;
+}
+.creatorsToolsDiv{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.creatorsToolsDiv span{
+    padding: 5px 10px;
+    background-color: var(--skill-tag-background-color);
+    border-radius: 10px;
+    color: var(--skill-tag-color);
+}
+.creatorsToolsDiv span{
+    padding: 5px 10px;
+    background-color: var(--skill-tag-background-color);
+    border-radius: 10px;
+    color: var(--skill-tag-color);
+}
+.creatorsMemberDiv{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.creatorsMemberDiv a{
+    padding: 0 10px;
+    background-color: var(--skill-tag-background-color);
+    border-radius: 10px;
+    color: var(--skill-tag-color);
+    text-decoration: none;
+    width: fit-content;
+}
+.projectDetailButtonsDiv{
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+.projectTitle{
+    font-weight: bold;
+    font-size: 15px;
+}
+.projectLiveButton{
+    box-shadow: none;
+    border: 0;
+    background-color: #12A593;
+    border-radius: 7px;
+    color: white;
+    padding:5px 5px;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
+    flex: 1;
+    font-size: 14px;
+}
+.projectGitLinkButton{
+    box-shadow: none;
+    border: 1px solid #12A593;
+    background-color: #ffffff;
+    border-radius: 7px;
+    color: black;
+    padding: 5px 10px;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
+    flex-shrink: 0;
+    font-size: 12px;
+}
+@media (min-width: 700px) {
+    .projectDetailSectionStyle{
+        grid-template-columns: auto 1fr;
+    }
+    .creatorsSectionStyle{
+        width: 300px;
+    }
+}

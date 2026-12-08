@@ -208,17 +208,14 @@ export default function ResumePage() {
                             {member.projects?.map((project) => (
                                 <div key={project.id} className={ResumePageComponentStyle.projectDiv}>
                                     {project.live_site_url && (
-                                        <a
+                                        <Link to={`/projectList/${project.slug}`}
                                             className={ResumePageComponentStyle.openProjectButton}
-                                            href={project.live_site_url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
                                         >
                                             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24">
                                                 <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 4h4m0 0v4m0-4-5 5M8 20H4m0 0v-4m0 4 5-5" />
                                             </svg>
                                             {t('memberSlug.projectDetails')}
-                                        </a>
+                                        </Link>
                                     )}
                                     {project.thumbnail_url && (
                                         <img
