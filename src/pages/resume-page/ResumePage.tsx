@@ -11,6 +11,9 @@ import {usePageMeta} from "../../lib/usePageMeta.ts";
 import type { PostModel } from '../../models/post.model';
 import ResumePageSkeletonComponent
     from "../../skeleton-components/resume-page-skeleton-component/ResumePageSkeletonComponent.tsx";
+import ErrorPageComponent from "../../components/error-page-component/errorPageComponent.tsx";
+import NotFoundMemberPageComponent
+    from "../../components/not-found-member-page-component/NotFoundMemberPageComponent.tsx";
 
 
 type MemberPost = Pick<
@@ -118,8 +121,8 @@ export default function ResumePage() {
     }, [memberSlug]);
 
     if (loading) return <ResumePageSkeletonComponent />;
-    if (error) return <p>خطا: {error}</p>;
-    if (!member) return <p>عضو پیدا نشد.</p>;
+    if (error) return <ErrorPageComponent />;
+    if (!member) return <NotFoundMemberPageComponent />;
 
     const handleDownloadResume = async () => {
         if (!member?.resume_pdf_url) return;
@@ -191,7 +194,7 @@ export default function ResumePage() {
                                 <path d="m12.2706,28.7992c-5.0608,2.2347-8.1783,4.666-7.7275,6.3898.6966,2.6639,9.6515,2.6292,20.0013-.0775,10.3497-2.7067,18.1751-7.0603,17.4785-9.7242-.3823-1.4617-3.2511-2.1109-7.4726-1.952" />
                             </svg>
                             <span className={`${ResumePageComponentStyle.profileContactButtonText} ${ResumePageComponentStyle.profileContactButtonTextAbsolute}`}>
-                                آماده همکاری
+                                 {t('memberSlug.Collaboration')}
                             </span>
                         </button>
                     )}
@@ -238,7 +241,7 @@ export default function ResumePage() {
                     )}
                     {member.email?.trim() && (
                         <button className={ResumePageComponentStyle.profileContactButton}>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
                                  stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
                                  className="lucide lucide-mail preview-icon">
                                 <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/>
@@ -318,7 +321,7 @@ export default function ResumePage() {
                         <div className={ResumePageComponentStyle.mainProjectDiv}>
                             {member.projects?.map((project) => (
                                 <div key={project.id} className={ResumePageComponentStyle.projectDiv}>
-                                    {project.live_site_url && (
+                                    {project.slug && (
                                         <Link to={`/projectList/${project.slug}`}
                                             className={ResumePageComponentStyle.openProjectButton}
                                         >

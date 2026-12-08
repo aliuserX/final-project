@@ -5,6 +5,7 @@ import { supabase } from '../../lib/supabase.ts';
 import { useLanguage } from '../../lib/LanguageContext.tsx';
 import { usePageMeta } from '../../lib/usePageMeta.ts';
 import styles from './FullNoteBlogPage.module.css';
+import NotFoundBlogPageComponent from "../../components/not-found-blog-page-component/NotFoundBlogPageComponent.tsx";
 
 export default function FullNoteBlogPage() {
     const { blogSlug } = useParams<{ blogSlug: string }>();
@@ -50,7 +51,7 @@ export default function FullNoteBlogPage() {
     usePageMeta(title, summary ?? undefined);
 
     if (loading) return <p role="status">در حال بارگذاری نوشته...</p>;
-    if (error || !post) return <section className={styles.articlePage}><h1>نوشته پیدا نشد</h1><Link to="/blog">بازگشت به وبلاگ</Link></section>;
+    if (error || !post) return <NotFoundBlogPageComponent /> ;
 
     const body = language === 'fa' ? post.body : post.en_body;
     const author = language === 'fa' ? post.author?.full_name : post.author?.en_full_name;

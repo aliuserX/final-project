@@ -25,7 +25,7 @@ const en = {
     'homepageMemberListTitle.title' : 'Team members',
 
     'memberSlug.downloadResumeButton' : 'Download Resume',
-
+    'memberSlug.Collaboration' : 'Let’s Collaborate',
     'memberSlug.aboutMe' : 'About me',
     'memberSlug.Skills' : 'Skills',
     'memberSlug.experienceAndEducation' : 'Experience and education',
@@ -58,6 +58,15 @@ const en = {
     'NotFoundPage.sorry' : 'We’re sorry',
     'NotFoundPage.notFound' : 'We couldn’t find that page',
     'NotFoundPage.backTHome' : 'Back to Home',
+    'NotFoundPage.personNotFound' : 'The requested person was not found',
+    'NotFoundPage.BackToMembers' : 'Back to Members',
+    'NotFoundPage.projectNotFound' : 'Project not found',
+    'NotFoundPage.BackToProjectList' : 'Back to Projects',
+    'NotFoundPage.blogNotFound' : 'Blog not found',
+    'NotFoundPage.BackToBlogList' : 'Back to Blogs',
+
+    'ErrorPage.error' : 'Error',
+    'ErrorPage.errorMessage' : 'The operation failed',
 
 
 } satisfies Record<keyof typeof fa, string>;

@@ -6,6 +6,9 @@ import {Link, useParams} from "react-router-dom";
 import {useEffect, useState} from "react";
 import {supabase} from "../../lib/supabase.ts";
 import ProjectDetailPageSkeletonComponent from '../../skeleton-components/project-detail-page-skeleton-component/ProjectDetailPageSkeletonComponent.tsx'
+import ErrorPageComponent from "../../components/error-page-component/errorPageComponent.tsx";
+import NotFoundProjectPageComponent
+    from "../../components/not-found-project-page-component/NotFoundProjectPageComponent.tsx";
 
 type ProjectRow = Omit<ProjectModel, 'members' | 'tags'> & {
     project_members: {
@@ -79,8 +82,8 @@ export default function ProjectDetailPage() {
     }, [projectSlug]);
 
     if (loading) return <ProjectDetailPageSkeletonComponent />;
-    if (error) return <p>خطا: {error}</p>;
-    if (!project) return <p>پروژه‌ای پیدا نشد.</p>;
+    if (error) return <ErrorPageComponent />;
+    if (!project) return <NotFoundProjectPageComponent />;
 
     return (
         <section className={ProjectDetailPageComponentStyle.projectDetailSectionStyle}>
