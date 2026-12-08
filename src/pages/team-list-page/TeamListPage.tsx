@@ -8,11 +8,12 @@ import {Link} from "react-router-dom";
 import {useTranslation} from "../../lib/useTranslation.ts";
 import {useLanguage} from "../../lib/LanguageContext.tsx";
 import {usePageMeta} from "../../lib/usePageMeta.ts";
+import ErrorPageComponent from "../../components/error-page-component/errorPageComponent.tsx";
 
 
 export default function TeamListPage() {
     const [members, setMembers] = useState<MemberModel[]>([]);
-    // const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const t = useTranslation();
     const { language } = useLanguage();
@@ -24,15 +25,19 @@ export default function TeamListPage() {
                 .from("members")
                 .select("* , member_skills (skills (id, name, slug))");
 
+            setLoading(false);
             if (error) {
-                // setError(error.message);
+                setError(error.message);
+                return;
             } else {
                 setMembers((data ?? []) as MemberModel[]);
             }
-            setLoading(false);
         };
         getMembers();
     }, []);
+
+    if (error) return <ErrorPageComponent />;
+
     return (
         <section className={TeamListPageComponentStyle.memberSection}>
             <h1>{t('nav.members')}</h1>

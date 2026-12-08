@@ -59,6 +59,9 @@ const en = {
     'NotFoundPage.notFound' : 'We couldn’t find that page',
     'NotFoundPage.backTHome' : 'Back to Home',
 
+    'ErrorPage.error' : 'Error',
+    'ErrorPage.errorMessage' : 'The operation failed',
+
 
 } satisfies Record<keyof typeof fa, string>;
 

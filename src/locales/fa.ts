@@ -57,6 +57,9 @@ const fa = {
     'NotFoundPage.notFound' : 'همچین صفحه ای پیدا نشد',
     'NotFoundPage.backTHome' : 'بازگشت به خانه',
 
+    'ErrorPage.error' : 'خطا',
+    'ErrorPage.errorMessage' : 'عملیات با خطا مواجه شده است',
+
 
 
 

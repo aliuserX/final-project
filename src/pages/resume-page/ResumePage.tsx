@@ -11,6 +11,7 @@ import {usePageMeta} from "../../lib/usePageMeta.ts";
 import type { PostModel } from '../../models/post.model';
 import ResumePageSkeletonComponent
     from "../../skeleton-components/resume-page-skeleton-component/ResumePageSkeletonComponent.tsx";
+import ErrorPageComponent from "../../components/error-page-component/errorPageComponent.tsx";
 
 
 type MemberPost = Pick<
@@ -118,7 +119,7 @@ export default function ResumePage() {
     }, [memberSlug]);
 
     if (loading) return <ResumePageSkeletonComponent />;
-    if (error) return <p>خطا: {error}</p>;
+    if (error) return <ErrorPageComponent />;
     if (!member) return <p>عضو پیدا نشد.</p>;
 
     const handleDownloadResume = async () => {
