@@ -7,6 +7,7 @@ import MemberSkeletonComponent
 import {Link} from "react-router-dom";
 import {useTranslation} from "../../lib/useTranslation.ts";
 import {useLanguage} from "../../lib/LanguageContext.tsx";
+import {usePageMeta} from "../../lib/usePageMeta.ts";
 
 
 export default function TeamListPage() {
@@ -15,6 +16,7 @@ export default function TeamListPage() {
     const [loading, setLoading] = useState(true);
     const t = useTranslation();
     const { language } = useLanguage();
+    usePageMeta(t('nav.members'), 'با اعضای تیم راکت، مهارت‌ها و رزومه هر یک از توسعه‌دهندگان آشنا شوید.');
 
     useEffect(() => {
         const getMembers = async () => {
@@ -33,6 +35,7 @@ export default function TeamListPage() {
     }, []);
     return (
         <section className={TeamListPageComponentStyle.memberSection}>
+            <h1>{t('nav.members')}</h1>
             <div className={TeamListPageComponentStyle.memberSectionTitleMemberDiv}>
                 {loading ? (
                     <MemberSkeletonComponent count={3} />

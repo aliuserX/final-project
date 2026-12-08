@@ -1,5 +1,6 @@
 const fa = {
     'nav.title': 'تیم راکت',
+    'nav.primary': 'ناوبری اصلی',
     'nav.home': 'خانه',
     'nav.members': 'اعضا',
     'nav.projects': 'پروژه ها',
@@ -35,6 +36,12 @@ const fa = {
     'blogPage.mainTitle' : 'نوشته های تیم',
     'blogPage.moreButtonText' : 'مشاهده کل نوشته',
     'blogPage.WrittenBy' : 'نوشته شده توسط:',
+
+    'searchPanel.search' : 'جستجو',
+    'searchPanel.filterByMemberName' : 'فیلتر بر اساس نام اعضا',
+    'searchPanel.filterByTool' : 'فیلتر بر اساس ابزار',
+
+    'projectList.projectListTitle' : 'لیست پروژه ها',
 
 
 

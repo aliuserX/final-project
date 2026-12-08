@@ -2,6 +2,7 @@ import type fa from './fa';
 
 const en = {
     'nav.title': 'Rocket Team',
+    'nav.primary': 'Primary navigation',
     'nav.home': 'Home',
     'nav.members': 'Members',
     'nav.projects': 'Projects',
@@ -38,6 +39,12 @@ const en = {
     'blogPage.mainTitle' : 'Team writings / Team notes',
     'blogPage.moreButtonText' : 'View all note',
     'blogPage.WrittenBy' : 'Written by:',
+
+    'searchPanel.search' : 'search',
+    'searchPanel.filterByMemberName' : 'Filter by member name',
+    'searchPanel.filterByTool' : 'Filter by tool',
+
+    'projectList.projectListTitle' : 'Project list',
 
 
 

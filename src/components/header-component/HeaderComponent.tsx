@@ -38,7 +38,7 @@ export default function HeaderComponent() {
                     </svg>
                     {t('nav.title')}
                 </Link>
-                <div className={HeaderComponentStyle.headerMenuButtonsDiv}>
+                <nav aria-label={t('nav.primary')} className={HeaderComponentStyle.headerMenuButtonsDiv}>
                     <NavLink
                         to="/"
                         end
@@ -54,7 +54,13 @@ export default function HeaderComponent() {
                         }>
                         {t('nav.members')}
                     </NavLink>
-                    <Link to="/teamList">{t('nav.projects')}</Link>
+                    <NavLink
+                        to="/projectList"
+                        className={({ isActive }) =>
+                            isActive ? HeaderComponentStyle.activeHeaderActionButton : ""
+                        }>
+                        {t('nav.projects')}
+                    </NavLink>
                     <NavLink
                         to="/blog"
                         className={({ isActive }) =>
@@ -62,7 +68,7 @@ export default function HeaderComponent() {
                         }>
                         {t('nav.blog')}
                     </NavLink>
-                </div>
+                </nav>
                 <div className={HeaderComponentStyle.headerActionButtonsDiv}>
                     <button
                         type="button"

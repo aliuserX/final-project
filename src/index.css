@@ -83,6 +83,8 @@ select {
     --blog-more-button-background-color : #12A593;
     --technical-decision-color : #a60000;
     --technical-decision-background-color : #ffe0e0;
+
+    --common-card-bg-color : rgb(225 225 225 / 0.7);
 }
 :root[data-theme='dark'] {
     --page-bg: #080a0c;
@@ -112,6 +114,9 @@ select {
     --technical-decision-color : #a60000;
     --technical-decision-background-color : #ffe0e0;
 
+    --common-card-bg-color : rgb(55 55 55 / 50%);
+
+
 }
 @media (max-width: 767px) {
     html {
@@ -121,4 +126,24 @@ select {
     html::-webkit-scrollbar {
         display: none;
     }
+}
+.skip-link {
+    position: fixed;
+    z-index: 1000;
+    top: 0.5rem;
+    inset-inline-start: 0.5rem;
+    padding: 0.75rem 1rem;
+    transform: translateY(-160%);
+    border-radius: 0.5rem;
+    background: var(--page-bg);
+    color: var(--text);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+:focus-visible {
+    outline: 3px solid #12a593;
+    outline-offset: 3px;
 }

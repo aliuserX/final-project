@@ -7,6 +7,7 @@ import {useTranslation} from "../../lib/useTranslation.ts";
 import type {ProjectModel} from "../../models/project.model.ts";
 import type {ProjectTagModel} from "../../models/projectTag.model.ts";
 import {useLanguage} from "../../lib/LanguageContext.tsx";
+import {usePageMeta} from "../../lib/usePageMeta.ts";
 type ProjectRow = Omit<ProjectModel, "members" | "tags"> & {
     project_members: {
         members: Pick<MemberModel, "id" | "slug" | "full_name" | "en_full_name"> | null;
@@ -27,6 +28,7 @@ export default function ResumePage() {
     const [error, setError] = useState<string | null>(null);
     const t = useTranslation();
     const { language } = useLanguage();
+    usePageMeta(member ? (language === 'fa' ? member.full_name : member.en_full_name) : 'رزومه اعضا', member?.bio ?? 'رزومه، مهارت‌ها و نمونه‌کارهای اعضای تیم راکت.');
 
     useEffect(() => {
         if (!memberSlug) {
@@ -127,7 +129,7 @@ export default function ResumePage() {
                     alt={`تصویر ${member.full_name}`}
                     loading="lazy"
                 />
-                <span>{language === 'fa' ? member.full_name : member.en_full_name}</span>
+                <h1>{language === 'fa' ? member.full_name : member.en_full_name}</h1>
                 <button className={ResumePageComponentStyle.resumeButton}
                         type="button"
                         onClick={handleDownloadResume}
@@ -255,6 +257,13 @@ export default function ResumePage() {
                     </span>
                     <article className={ResumePageComponentStyle.aboutMeArticle}>
                         <span>{t('memberSlug.myWritings')}</span>
+                        <div className={ResumePageComponentStyle.noteDiv}>
+                            <div className={ResumePageComponentStyle.headerNoteDiv}>
+                                <span>چرا ریعکت روتر ؟</span>
+                                <button>{t('blogPage.moreButtonText')}</button>
+                            </div>
+                            <span>بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین بهترین بهترین بهترین بهترین بهترین بهترین چون بهترین </span>
+                        </div>
                     </article>
                 </section>
             </div>
