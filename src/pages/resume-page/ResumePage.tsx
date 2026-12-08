@@ -12,6 +12,8 @@ import type { PostModel } from '../../models/post.model';
 import ResumePageSkeletonComponent
     from "../../skeleton-components/resume-page-skeleton-component/ResumePageSkeletonComponent.tsx";
 import ErrorPageComponent from "../../components/error-page-component/errorPageComponent.tsx";
+import NotFoundMemberPageComponent
+    from "../../components/not-found-member-page-component/NotFoundMemberPageComponent.tsx";
 
 
 type MemberPost = Pick<
@@ -120,7 +122,7 @@ export default function ResumePage() {
 
     if (loading) return <ResumePageSkeletonComponent />;
     if (error) return <ErrorPageComponent />;
-    if (!member) return <p>عضو پیدا نشد.</p>;
+    if (!member) return <NotFoundMemberPageComponent />;
 
     const handleDownloadResume = async () => {
         if (!member?.resume_pdf_url) return;

@@ -56,9 +56,13 @@ const fa = {
     'NotFoundPage.sorry' : 'متاسفیم',
     'NotFoundPage.notFound' : 'همچین صفحه ای پیدا نشد',
     'NotFoundPage.backTHome' : 'بازگشت به خانه',
+    'NotFoundPage.personNotFound' : 'فرد مورد نظر پیدا نشد',
+    'NotFoundPage.BackToMembers' : 'بازگشت به لیست اعضا',
 
     'ErrorPage.error' : 'خطا',
     'ErrorPage.errorMessage' : 'عملیات با خطا مواجه شده است',
+
+
 
 
 

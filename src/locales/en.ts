@@ -58,6 +58,8 @@ const en = {
     'NotFoundPage.sorry' : 'We’re sorry',
     'NotFoundPage.notFound' : 'We couldn’t find that page',
     'NotFoundPage.backTHome' : 'Back to Home',
+    'NotFoundPage.personNotFound' : 'The requested person was not found',
+    'NotFoundPage.BackToMembers' : 'Back to Members',
 
     'ErrorPage.error' : 'Error',
     'ErrorPage.errorMessage' : 'The operation failed',
