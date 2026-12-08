@@ -166,11 +166,32 @@ export default function ResumePage() {
                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24">
                         <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 15v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2m-8 1V4m0 12-4-4m4 4 4-4"/>
                     </svg>
-                    <span className={ResumePageComponentStyle.profileContactButtonText}>
+                    <span className={`${ResumePageComponentStyle.profileContactButtonText} ${ResumePageComponentStyle.profileContactButtonTextAbsolute}`}>
                         {t('memberSlug.downloadResumeButton')}
                     </span>
                 </button>
                 <div className={ResumePageComponentStyle.mainProfileContactDiv}>
+                    {member.ready_to_collaborate && (
+                        <button className={`${ResumePageComponentStyle.profileContactButton} ${ResumePageComponentStyle.readyToCollaborateStyle}`}>
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="28"
+                                height="28"
+                                viewBox="0 0 48 48"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                                strokeWidth="3">
+                                <path d="m34.1272,23.7684c6.5203-5.0844,10.4422-10.1258,9.1158-12.107-1.5885-2.3726-10.1026.5421-19.0168,6.5103-8.9142,5.9682-14.8529,12.7297-13.2644,15.1023,1.1434,1.7078,5.8751.6762,11.7615-2.2619" />
+                                <path d="m12.2706,28.7992c-5.0608,2.2347-8.1783,4.666-7.7275,6.3898.6966,2.6639,9.6515,2.6292,20.0013-.0775,10.3497-2.7067,18.1751-7.0603,17.4785-9.7242-.3823-1.4617-3.2511-2.1109-7.4726-1.952" />
+                            </svg>
+                            <span className={`${ResumePageComponentStyle.profileContactButtonText} ${ResumePageComponentStyle.profileContactButtonTextAbsolute}`}>
+                                آماده همکاری
+                            </span>
+                        </button>
+                    )}
                     {member.phone?.trim() && (
                         <button className={ResumePageComponentStyle.profileContactButton}>
                             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24">
