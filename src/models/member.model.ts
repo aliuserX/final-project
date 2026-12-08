@@ -17,6 +17,9 @@ export interface MemberModel {
     github_url: string | null;
     linkedin_url: string | null;
     email: string | null;
+    phone:string | null;
+    instagram:string | null;
+    ready_to_collaborate:boolean;
     created_at: string;
     member_skills?: {
         skills: {
