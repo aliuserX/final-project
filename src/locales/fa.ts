@@ -23,6 +23,7 @@ const fa = {
     'memberList.resumeButton' : 'مشاهده رزومه',
 
     'memberSlug.downloadResumeButton' : 'دانلود رزومه',
+    'memberSlug.Collaboration' : 'آماده همکاری',
     'memberSlug.aboutMe' : 'درباره من',
     'memberSlug.Skills' : 'مهارت ها',
     'memberSlug.experienceAndEducation' : 'سوابق و آموزش',

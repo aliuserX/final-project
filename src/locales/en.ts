@@ -25,7 +25,7 @@ const en = {
     'homepageMemberListTitle.title' : 'Team members',
 
     'memberSlug.downloadResumeButton' : 'Download Resume',
-
+    'memberSlug.Collaboration' : 'Let’s Collaborate',
     'memberSlug.aboutMe' : 'About me',
     'memberSlug.Skills' : 'Skills',
     'memberSlug.experienceAndEducation' : 'Experience and education',
