@@ -8,10 +8,10 @@ export default function HomepageDescriptionComponent() {
     return (
         <section className={HomepageDescriptionComponentStyle.HomepageDescriptionComponentStyle}>
             <h2>{t('homepageDescription.text1')}</h2>
-            <span>{t('homepageDescription.text2')}</span>
-            <span>{t('homepageDescription.text3')}</span>
-            <span>{t('homepageDescription.text4')}</span>
-            <span>{t('homepageDescription.text5')}</span>
+            <p>{t('homepageDescription.text2')}</p>
+            <p>{t('homepageDescription.text3')}</p>
+            <p>{t('homepageDescription.text4')}</p>
+            <p>{t('homepageDescription.text5')}</p>
         </section>
     )
 }
