@@ -1,25 +1,31 @@
-.footerStyle{
+.mainFooterStyle{
     width: 100%;
     background-color: #525b6b;
 }
-.connectionDiv{
+.footerStyle{
+    margin: 0 auto;
+    max-width: 1200px;
+    width: 100%;
     display: flex;
     gap : 10px;
-    justify-content: end;
-    padding: 10px 30px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
 }
-.connectionLink{
+.spanDiv{
     width: 50px;
     height: 50px;
     border-radius: 7px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid white;
     cursor: pointer;
+    background-color: var(--common-card-bg-color);
+    color: var(--text);
 }
 @media (max-width: 630px) {
     .footerStyle {
-        padding-bottom: 70px;
+        padding-bottom: 80px;
     }
 }
