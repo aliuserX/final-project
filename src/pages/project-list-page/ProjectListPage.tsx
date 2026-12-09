@@ -1,9 +1,9 @@
 import ProjectListPageComponentStyle from './ProjectListPage.module.css'
 import {supabase} from "../../lib/supabase.ts";
-import {Link} from "react-router-dom";
+import {Link , useSearchParams} from "react-router-dom";
 import {useTranslation} from "../../lib/useTranslation.ts";
 import {useLanguage} from "../../lib/LanguageContext.tsx";
-import {useEffect, useState} from "react";
+import {useEffect , useMemo , useState} from "react";
 import type {ProjectModel} from "../../models/project.model.ts";
 import type {ProjectTagModel} from "../../models/projectTag.model.ts";
 import type {MemberModel} from "../../models/member.model.ts";
@@ -16,6 +16,8 @@ export default function ProjectListPage() {
     const [projects, setProjects] = useState<ProjectModel[]>([]);
     const [projectTags, setProjectTags] = useState<ProjectTagModel[]>([]);
     const [members, setMembers] = useState<MemberOption[]>([]);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const query = searchParams.get('q') ?? '';
 
     useEffect(() => {
         const getProjects = async () => {
@@ -80,13 +82,94 @@ export default function ProjectListPage() {
         void getMembers();
     }, []);
 
+    const selectedMemberIds = (searchParams.get('members') ?? '')
+        .split(',')
+        .filter(Boolean);
+    const selectedTagIds = (searchParams.get('tags') ?? '')
+        .split(',')
+        .filter(Boolean);
+
+    const updateQuery = (value: string) => {
+        const nextParams = new URLSearchParams(searchParams);
+
+        if (value.trim()) {
+            nextParams.set('q', value);
+        } else {
+            nextParams.delete('q');
+        }
+
+        setSearchParams(nextParams, { replace: true });
+    };
+
+    const toggleFilter = (key: 'members' | 'tags', id: string) => {
+        const nextParams = new URLSearchParams(searchParams);
+        const selectedIds = new Set(
+            (nextParams.get(key) ?? '').split(',').filter(Boolean)
+        );
+
+        if (selectedIds.has(id)) {
+            selectedIds.delete(id);
+        } else {
+            selectedIds.add(id);
+        }
+
+        if (selectedIds.size > 0) {
+            nextParams.set(key, [...selectedIds].join(','));
+        } else {
+            nextParams.delete(key);
+        }
+
+        setSearchParams(nextParams);
+    };
+
+    const filteredProjects = useMemo(() => {
+        const normalizedQuery = query.trim().toLocaleLowerCase();
+
+        return projects.filter((project) => {
+            const title = language === 'fa' ? project.title : project.en_title;
+            const matchesTitle = (title ?? '')
+                .toLocaleLowerCase()
+                .includes(normalizedQuery);
+
+            const matchesMember = selectedMemberIds.length === 0 ||
+                project.members?.some((member) =>
+                    selectedMemberIds.includes(String(member.id))
+                );
+
+            const matchesTag = selectedTagIds.length === 0 ||
+                project.tags?.some((tag) =>
+                    selectedTagIds.includes(String(tag.id))
+                );
+
+            return matchesTitle && matchesMember && matchesTag;
+        });
+    }, [projects, language, query, searchParams]);
+
+    const hasActiveFilters = Boolean(
+        query || selectedMemberIds.length || selectedTagIds.length
+    );
+
+    const clearFilters = () => {
+        const nextParams = new URLSearchParams(searchParams);
+        nextParams.delete('q');
+        nextParams.delete('members');
+        nextParams.delete('tags');
+        setSearchParams(nextParams);
+    };
+
+
     return (
         <section className={ProjectListPageComponentStyle.projectListSectionStyle}>
             <aside className={ProjectListPageComponentStyle.mainSearchDiv}>
                 <span className={ProjectListPageComponentStyle.searchTitles}>{t('searchPanel.search')}</span>
                 <div className={ProjectListPageComponentStyle.searchDiv}>
-                    <input className={ProjectListPageComponentStyle.inputDiv}
-                           placeholder={language === 'fa' ? 'جستجو بر اساس عنوان' : 'Search by title'}/>
+                    <input
+                        className={ProjectListPageComponentStyle.inputDiv}
+                        type="search"
+                        value={query}
+                        onChange={(event) => updateQuery(event.target.value)}
+                        placeholder={language === 'fa' ? 'جستجو بر اساس عنوان' : 'Search by title'}
+                    />
                     <svg className={ProjectListPageComponentStyle.searchIcon} aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24">
                         <path stroke="currentColor" strokeLinecap="round" strokeWidth="3" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
                     </svg>
@@ -94,7 +177,12 @@ export default function ProjectListPage() {
                 <span className={ProjectListPageComponentStyle.searchTitles}>{t('searchPanel.filterByMemberName')}</span>
                 {members.map((member) => (
                     <div key={member.id} className={ProjectListPageComponentStyle.filterElementDiv}>
-                        <input type="checkbox" id={`member-${member.id}`} />
+                        <input
+                            type="checkbox"
+                            id={`member-${member.id}`}
+                            checked={selectedMemberIds.includes(String(member.id))}
+                            onChange={() => toggleFilter('members', String(member.id))}
+                        />
                         <label htmlFor={`member-${member.id}`}>
                             {language === 'fa' ? member.full_name : member.en_full_name}
                         </label>
@@ -103,7 +191,12 @@ export default function ProjectListPage() {
                 <span className={ProjectListPageComponentStyle.searchTitles}>{t('searchPanel.filterByTool')}</span>
                 {projectTags.map((tag) => (
                     <div key={tag.id} className={ProjectListPageComponentStyle.filterElementDiv}>
-                        <input type="checkbox" id={`tag-${tag.id}`} />
+                        <input
+                            type="checkbox"
+                            id={`tag-${tag.id}`}
+                            checked={selectedTagIds.includes(String(tag.id))}
+                            onChange={() => toggleFilter('tags', String(tag.id))}
+                        />
                         <label htmlFor={`tag-${tag.id}`}>{tag.name}</label>
                     </div>
                 ))}
@@ -111,7 +204,19 @@ export default function ProjectListPage() {
             <article className={ProjectListPageComponentStyle.mainProjectListDiv}>
                 <span>{t('projectList.projectListTitle')}</span>
                 <div className={ProjectListPageComponentStyle.mainProjectDiv}>
-                    {projects?.map((project) => (
+                    {filteredProjects.length === 0 && hasActiveFilters && (
+                        <div>
+                            <p>{language === 'fa'
+                                ? 'پروژه‌ای با این جستجو و فیلترها پیدا نشد.'
+                                : 'No projects match your search and filters.'}</p>
+                            <button  className={ProjectListPageComponentStyle.clearFilterButtonStyle}
+                                     type="button"
+                                     onClick={clearFilters}>
+                                {language === 'fa' ? 'پاک‌کردن فیلترها' : 'Clear filters'}
+                            </button>
+                        </div>
+                    )}
+                    {filteredProjects?.map((project) => (
                         <div key={project.id} className={ProjectListPageComponentStyle.projectDiv}>
                             {project.slug && (
                                 <Link to={`/projectList/${project.slug}`}

@@ -43,6 +43,7 @@ const en = {
     'searchPanel.search' : 'search',
     'searchPanel.filterByMemberName' : 'Filter by member name',
     'searchPanel.filterByTool' : 'Filter by tool',
+    'searchPanel.readyToCollaborate' : 'Filter by ready to collaborate',
 
     'projectList.projectListTitle' : 'Project list',
 

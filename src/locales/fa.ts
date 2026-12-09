@@ -41,6 +41,7 @@ const fa = {
     'searchPanel.search' : 'جستجو',
     'searchPanel.filterByMemberName' : 'فیلتر بر اساس نام اعضا',
     'searchPanel.filterByTool' : 'فیلتر بر اساس ابزار',
+    'searchPanel.readyToCollaborate' : 'فیلتر بر اساس آمادگی همکاری',
 
     'projectList.projectListTitle' : 'لیست پروژه ها',
 
