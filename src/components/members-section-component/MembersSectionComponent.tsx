@@ -6,10 +6,10 @@ import MemberSkeletonComponent
     from "../../skeleton-components/member-skeleton-component/MemberSkeletonComponent.tsx";
 import {useTranslation} from "../../lib/useTranslation.ts";
 import {useLanguage} from "../../lib/LanguageContext.tsx";
+import {Link} from "react-router-dom";
 export default function MembersSectionComponent() {
 
     const [members, setMembers] = useState<MemberModel[]>([]);
-    // const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const t = useTranslation();
     const { language } = useLanguage();
@@ -21,7 +21,6 @@ export default function MembersSectionComponent() {
                 .select("*");
 
             if (error) {
-                // setError(error.message);
             } else {
                 setMembers((data ?? []) as MemberModel[]);
             }
@@ -53,6 +52,7 @@ export default function MembersSectionComponent() {
                             </div>
                             <span>{language === 'fa' ? member.full_name : member.en_full_name}</span>
                             <span>{language === 'fa' ? member.role : member.en_role}</span>
+                            <Link to={`/teamList/${member.slug}`}>{t('memberList.resumeButton')}</Link>
                         </div>
                     ))
                 )}

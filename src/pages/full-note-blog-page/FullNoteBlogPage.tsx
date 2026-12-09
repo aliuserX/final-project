@@ -47,7 +47,22 @@ export default function FullNoteBlogPage() {
 
     const title = post ? (language === 'fa' ? post.title : post.en_title) : 'وبلاگ';
     const summary = post ? (language === 'fa' ? post.summary : post.en_summary) : undefined;
-    usePageMeta(title, summary ?? undefined);
+    usePageMeta(title, summary ?? undefined, {
+        type: 'article',
+        structuredData: post ? {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: title,
+            description: summary ?? undefined,
+            datePublished: post.published_at ?? post.created_at,
+            author: post.author ? {
+                '@type': 'Person',
+                name: language === 'fa' ? post.author.full_name : post.author.en_full_name,
+                url: `${window.location.origin}/teamList/${post.author.slug}`,
+            } : undefined,
+            mainEntityOfPage: window.location.href.split(/[?#]/, 1)[0],
+        } : undefined,
+    });
 
     if (loading) return <p role="status">در حال بارگذاری نوشته...</p>;
     if (error || !post) return <section className={styles.articlePage}><h1>نوشته پیدا نشد</h1><Link to="/blog">بازگشت به وبلاگ</Link></section>;

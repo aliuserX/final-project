@@ -12,11 +12,13 @@ import {usePageMeta} from "../../lib/usePageMeta.ts";
 
 export default function TeamListPage() {
     const [members, setMembers] = useState<MemberModel[]>([]);
-    // const [error, setError] = useState<string | null>(null);
+    // Error state is ignored here; the loading state still resolves after the request.
     const [loading, setLoading] = useState(true);
     const t = useTranslation();
     const { language } = useLanguage();
-    usePageMeta(t('nav.members'), 'با اعضای تیم راکت، مهارت‌ها و رزومه هر یک از توسعه‌دهندگان آشنا شوید.');
+    usePageMeta(t('nav.members'), language === 'fa'
+        ? 'با اعضای تیم راکت، مهارت‌ها و رزومهٔ هر یک از توسعه‌دهندگان آشنا شوید.'
+        : 'Meet the Rocket Team members, explore their skills, and view their developer resumes.');
 
     useEffect(() => {
         const getMembers = async () => {
@@ -25,7 +27,6 @@ export default function TeamListPage() {
                 .select("* , member_skills (skills (id, name, slug))");
 
             if (error) {
-                // setError(error.message);
             } else {
                 setMembers((data ?? []) as MemberModel[]);
             }

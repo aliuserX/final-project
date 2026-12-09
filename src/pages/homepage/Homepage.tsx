@@ -8,7 +8,15 @@ import { usePageMeta } from "../../lib/usePageMeta.ts";
 
 export default function HomePage() {
     const t = useTranslation();
-    usePageMeta(t('nav.title'), t('homepageDescription.text2'));
+    usePageMeta('توسعه فرانت‌اند و طراحی رابط کاربری', t('homepageDescription.text2'), {
+        structuredData: {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: t('nav.title'),
+            url: window.location.origin,
+            inLanguage: ['fa-IR', 'en'],
+        },
+    });
     return (
         <>
             <HeroSectionComponent />

@@ -28,7 +28,25 @@ export default function ResumePage() {
     const [error, setError] = useState<string | null>(null);
     const t = useTranslation();
     const { language } = useLanguage();
-    usePageMeta(member ? (language === 'fa' ? member.full_name : member.en_full_name) : 'رزومه اعضا', member?.bio ?? 'رزومه، مهارت‌ها و نمونه‌کارهای اعضای تیم راکت.');
+    usePageMeta(
+        member ? (language === 'fa' ? member.full_name : member.en_full_name) : 'رزومه اعضا',
+        member
+            ? (language === 'fa' ? member.bio : member.en_bio) ?? (language === 'fa' ? `رزومه، مهارت‌ها و نمونه‌کارهای ${member.full_name}.` : `Resume, skills, and portfolio of ${member.en_full_name}.`)
+            : (language === 'fa' ? 'رزومه و نمونه‌کارهای اعضای تیم راکت.' : 'Resumes and portfolios of the Rocket Team members.'),
+        {
+        type: 'profile',
+        structuredData: member ? {
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            name: language === 'fa' ? member.full_name : member.en_full_name,
+            jobTitle: language === 'fa' ? member.role : member.en_role,
+            description: language === 'fa' ? member.bio : member.en_bio,
+            image: supabase.storage.from('memberImages').getPublicUrl(member.avatar_url).data.publicUrl,
+            url: `${window.location.origin}/teamList/${member.slug}`,
+            sameAs: [member.github_url, member.linkedin_url].filter(Boolean),
+        } : undefined,
+        }
+    );
 
     useEffect(() => {
         if (!memberSlug) {
