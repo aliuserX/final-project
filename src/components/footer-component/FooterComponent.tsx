@@ -1,9 +1,7 @@
 import FooterComponentStyle from './FooterComponent.module.css';
-import {useTranslation} from "../../lib/useTranslation.ts";
 import {Link} from "react-router-dom";
 
 export default function FooterComponent() {
-    const t = useTranslation();
     return (
         <footer className={FooterComponentStyle.mainFooterStyle}>
             <div className={FooterComponentStyle.footerStyle}>
