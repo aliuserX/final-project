@@ -6,6 +6,8 @@ import { useLanguage } from '../../lib/LanguageContext.tsx';
 import { usePageMeta } from '../../lib/usePageMeta.ts';
 import styles from './FullNoteBlogPage.module.css';
 import NotFoundBlogPageComponent from "../../components/not-found-blog-page-component/NotFoundBlogPageComponent.tsx";
+import BlogDetailSkeletonPageComponent
+    from "../../skeleton-components/blog-detail-skeleton-page-component/BlogDetailSkeletonPageComponent.tsx";
 
 export default function FullNoteBlogPage() {
     const { blogSlug } = useParams<{ blogSlug: string }>();
@@ -50,7 +52,7 @@ export default function FullNoteBlogPage() {
     const summary = post ? (language === 'fa' ? post.summary : post.en_summary) : undefined;
     usePageMeta(title, summary ?? undefined);
 
-    if (loading) return <p role="status">در حال بارگذاری نوشته...</p>;
+    if (loading) return <BlogDetailSkeletonPageComponent />;
     if (error || !post) return <NotFoundBlogPageComponent /> ;
 
     const body = language === 'fa' ? post.body : post.en_body;

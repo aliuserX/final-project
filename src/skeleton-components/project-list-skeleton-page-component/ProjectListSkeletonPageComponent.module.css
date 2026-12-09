@@ -1,0 +1,83 @@
+/* کارت پایه با بک‌گراند سفید طبق درخواست */
+.skeletonCard {
+    width: 100%;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    box-sizing: border-box;
+}
+
+/* انیمیشن پالس لودینگ */
+@keyframes shimmer {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.45;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.bone {
+    background-color: #e5e5e5;
+    animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* تصویر شاخص */
+.skeletonImage {
+    width: 100%;
+    height: 150px;
+    border-radius: 10px;
+}
+
+/* محفظه متن و اطلاعات */
+.skeletonInfo {
+    display: flex;
+    width: 100%;
+    padding: 10px;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+}
+
+/* عنوان پروژه */
+.skeletonTitle {
+    width: 65%;
+    height: 18px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+}
+
+/* برچسب‌های متنی مثل «سازندگان» */
+.skeletonLabel {
+    width: 35%;
+    height: 12px;
+    border-radius: 4px;
+    margin-top: 4px;
+}
+
+/* لیست سازندگان و ابزارها */
+.skeletonChipsRow {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* چیپ‌ها و تگ‌ها */
+.skeletonChip {
+    width: 60px;
+    height: 24px;
+    border-radius: 10px;
+}
+
+.skeletonChipWide {
+    width: 80px;
+    height: 24px;
+    border-radius: 10px;
+}

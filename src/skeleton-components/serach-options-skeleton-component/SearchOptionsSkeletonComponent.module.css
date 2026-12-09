@@ -1,0 +1,47 @@
+/* کانتینر اسکلتون هماهنگ با بخش فیلتر اعضا */
+.skeletonContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+/* آیتم تکی اسکلتون (شبیه چک‌باکس و متن فیلتر) */
+.skeletonItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 0;
+}
+
+/* انیمیشن پالس */
+@keyframes shimmer {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.45;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.bone {
+    background-color: #e5e5e5;
+    animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* شکلک شبیه‌ساز چک‌باکس کوچک */
+.skeletonCheckbox {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+/* شکلک شبیه‌ساز متن نام عضو */
+.skeletonText {
+    height: 14px;
+    border-radius: 4px;
+}
