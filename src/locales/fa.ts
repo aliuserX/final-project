@@ -23,6 +23,7 @@ const fa = {
     'memberList.resumeButton' : 'مشاهده رزومه',
 
     'memberSlug.downloadResumeButton' : 'دانلود رزومه',
+    'memberSlug.Collaboration' : 'آماده همکاری',
     'memberSlug.aboutMe' : 'درباره من',
     'memberSlug.Skills' : 'مهارت ها',
     'memberSlug.experienceAndEducation' : 'سوابق و آموزش',
@@ -36,6 +37,37 @@ const fa = {
     'blogPage.mainTitle' : 'نوشته های تیم',
     'blogPage.moreButtonText' : 'مشاهده کل نوشته',
     'blogPage.WrittenBy' : 'نوشته شده توسط:',
+
+    'searchPanel.search' : 'جستجو',
+    'searchPanel.filterByMemberName' : 'فیلتر بر اساس نام اعضا',
+    'searchPanel.filterByTool' : 'فیلتر بر اساس ابزار',
+    'searchPanel.readyToCollaborate' : 'فیلتر بر اساس آمادگی همکاری',
+
+    'projectList.projectListTitle' : 'لیست پروژه ها',
+
+    'projectDetail.projectName' : 'نام پروژه:',
+    'projectDetail.toolsUsed' : 'ابزار های استفاده شده:',
+    'projectDetail.projectCreators' : 'سازندگان پروژه:',
+    'projectDetail.mainProblem' : 'مسئله اصلی پروژه چی بود؟',
+    'projectDetail.ourSolution' : 'راه حلمون چی بوده؟',
+    'projectDetail.weLearn' : 'چیا یاد گرفتیم؟',
+    'projectDetail.GitHubLink' : 'لینک گیت پروژه',
+    'projectDetail.liveSite' : 'مشاهده سایت زنده',
+
+    'NotFoundPage.sorry' : 'متاسفیم',
+    'NotFoundPage.notFound' : 'همچین صفحه ای پیدا نشد',
+    'NotFoundPage.backTHome' : 'بازگشت به خانه',
+    'NotFoundPage.personNotFound' : 'فرد مورد نظر پیدا نشد',
+    'NotFoundPage.BackToMembers' : 'بازگشت به لیست اعضا',
+    'NotFoundPage.projectNotFound' : 'پروژه مورد نظر پیدا نشد',
+    'NotFoundPage.BackToProjectList' : 'بازگشت به لیست پروژه ها',
+    'NotFoundPage.blogNotFound' : 'وبلاگ مورد نظر پیدا نشد',
+    'NotFoundPage.BackToBlogList' : 'بازگشت به لیست وبلاگ ها',
+
+    'ErrorPage.error' : 'خطا',
+    'ErrorPage.errorMessage' : 'عملیات با خطا مواجه شده است',
+
+
 
 
 

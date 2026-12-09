@@ -1,0 +1,165 @@
+.projectListSectionStyle{
+    width: 100%;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+.mainSearchDiv{
+    width: 100%;
+    padding: 0 10px 15px 10px;
+    background-color: var(--common-card-bg-color);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 7px;
+    height: fit-content;
+}
+.searchDiv{
+    width: 100%;
+    position: relative;
+    color: #12A593 ;
+}
+.inputDiv{
+    width: 100%;
+    background-color: transparent;
+    color: var(--text);
+    padding-inline-start: 40px;
+    padding-inline-end: 12px;
+    border: 1px solid #12A593;
+    box-shadow: none;
+    border-radius: 7px;
+    font-size: 13px;
+    height: 40px;
+    align-items: center;
+    display: flex;
+}
+.searchIcon {
+    position: absolute;
+    inset-inline-start: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.searchTitles{
+    margin-top:15px ;
+    font-size: 13px;
+    font-weight: bold;
+    color: #12A593 ;
+}
+.filterElementDiv{
+    display: flex;
+    gap : 10px;
+    font-size: 14px;
+}
+.mainProjectListDiv{
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 15px;
+    padding:10px ;
+}
+.mainProjectListDiv > span:first-child{
+    font-weight: bold;
+    font-size: 15px;
+}
+.mainProjectDiv{
+    display: grid;
+    width: 100%;
+    gap: 10px;
+    grid-template-columns: 1fr;
+}
+.projectDiv{
+    width: 100%;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    background-color: var(--project-card-bg);
+    position: relative;
+    color: black;
+}
+.projectDiv img{
+    width: 100%;
+    height: 150px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.openProjectButton{
+    padding: 0 10px;
+    height: 35px;
+    position: absolute;
+    top : 10px;
+    left: 10px;
+    background-color: rgb(255 255 255 / 0.3);
+    border: 1px solid rgb(255 255 255 / 0.5);
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
+    color: #080a0c;
+    font-size: 13px;
+}
+.projectInformationDiv{
+    display: flex;
+    width: 100%;
+    padding: 10px;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--text);
+}
+.projectInformationDiv > span:first-child{
+    font-weight: bold;
+}
+.projectCreators{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.projectCreators a{
+    padding: 0 10px;
+    background-color: var(--skill-tag-background-color);
+    border-radius: 10px;
+    color: var(--skill-tag-color);
+    text-decoration: none;
+}
+.skillsDiv{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.skillsDiv span{
+    padding: 5px 10px;
+    background-color: var(--skill-tag-background-color);
+    border-radius: 10px;
+    color: var(--skill-tag-color);
+}
+.clearFilterButtonStyle{
+    padding: 5px 10px;
+    font-size: 14px;
+    background-color: #12A593;
+    border: 0;
+    color: #ffffff;
+    border-radius: 7px;
+}
+@media (min-width:700px) {
+    .projectListSectionStyle{
+        grid-template-columns: auto 1fr;
+    }
+    .mainSearchDiv{
+        width: 300px;
+    }
+}
+@media (min-width: 900px) {
+    .mainProjectDiv{
+        grid-template-columns: repeat(2 , 1fr);
+    }
+}

@@ -27,6 +27,8 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
+    width: fit-content;
+    text-decoration: none;
 }
 .heroSectionInformation{
     display: flex;
@@ -69,6 +71,8 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
+    width: fit-content;
+    text-decoration: none;
 }
 .heroSectionImage{
     height: 300px;

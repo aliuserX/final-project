@@ -7,6 +7,9 @@ import {useTranslation} from "../../lib/useTranslation.ts";
 import {useLanguage} from "../../lib/LanguageContext.tsx";
 import {Link} from "react-router-dom";
 import {usePageMeta} from "../../lib/usePageMeta.ts";
+import BlogSkeletonPageComponent
+    from "../../skeleton-components/blog-skeleton-page-component/blogSkeletonPageComponent.tsx";
+import ErrorPageComponent from "../../components/error-page-component/errorPageComponent.tsx";
 
 type PostRow = Omit<PostModel, "author" | "tags"> & {
     members: NonNullable<PostModel["author"]> | NonNullable<PostModel["author"]>[] | null;
@@ -71,8 +74,8 @@ export default function BlogPage() {
         return () => { cancelled = true; };
     }, []);
 
-    if (loading) return <p>در حال بارگذاری...</p>;
-    if (error) return <p>خطا: {error}</p>;
+    if (loading) return <BlogSkeletonPageComponent />;
+    if (error) return <ErrorPageComponent />;
     if (posts.length === 0) return <p>هنوز پستی ثبت نشده است.</p>;
 
     return (
