@@ -18,6 +18,7 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: 10px;
+    scroll-margin-top: 60px;
 }
 .memberDiv {
     color: var(--text);

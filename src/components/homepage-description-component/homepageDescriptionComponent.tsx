@@ -6,7 +6,8 @@ export default function HomepageDescriptionComponent() {
     const t = useTranslation();
 
     return (
-        <section className={HomepageDescriptionComponentStyle.HomepageDescriptionComponentStyle}>
+        <section id="HomepageDescription"
+                 className={HomepageDescriptionComponentStyle.HomepageDescriptionComponentStyle}>
             <h2>{t('homepageDescription.text1')}</h2>
             <p>{t('homepageDescription.text2')}</p>
             <p>{t('homepageDescription.text3')}</p>

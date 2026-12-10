@@ -10,6 +10,7 @@ import {usePageMeta} from "../../lib/usePageMeta.ts";
 import BlogSkeletonPageComponent
     from "../../skeleton-components/blog-skeleton-page-component/blogSkeletonPageComponent.tsx";
 import ErrorPageComponent from "../../components/error-page-component/errorPageComponent.tsx";
+import {useScrollToHash} from "../../lib/useScrollToHash.ts";
 
 type PostRow = Omit<PostModel, "author" | "tags"> & {
     members: NonNullable<PostModel["author"]> | NonNullable<PostModel["author"]>[] | null;
@@ -74,12 +75,15 @@ export default function BlogPage() {
         return () => { cancelled = true; };
     }, []);
 
+    useScrollToHash(!loading && !error && posts.length > 0);
+
     if (loading) return <BlogSkeletonPageComponent />;
     if (error) return <ErrorPageComponent />;
     if (posts.length === 0) return <p>هنوز پستی ثبت نشده است.</p>;
 
     return (
-        <section className={BlogPageComponentStyle.blogSectionStyle}>
+        <section id="blog"
+                 className={BlogPageComponentStyle.blogSectionStyle}>
             <h1 className={BlogPageComponentStyle.blogPageTitle}>{t('blogPage.mainTitle')}</h1>
             {posts.map((post) => (
                 <article key={post.id} className={BlogPageComponentStyle.blogArticleStyle}>

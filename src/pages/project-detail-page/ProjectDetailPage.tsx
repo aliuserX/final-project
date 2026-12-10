@@ -9,6 +9,7 @@ import ProjectDetailPageSkeletonComponent from '../../skeleton-components/projec
 import ErrorPageComponent from "../../components/error-page-component/errorPageComponent.tsx";
 import NotFoundProjectPageComponent
     from "../../components/not-found-project-page-component/NotFoundProjectPageComponent.tsx";
+import {useScrollToHash} from "../../lib/useScrollToHash.ts";
 
 type ProjectRow = Omit<ProjectModel, 'members' | 'tags'> & {
     project_members: {
@@ -81,13 +82,16 @@ export default function ProjectDetailPage() {
         void getProject();
     }, [projectSlug]);
 
+    useScrollToHash(!loading && !error && !!project);
+
     if (loading) return <ProjectDetailPageSkeletonComponent />;
     if (error) return <ErrorPageComponent />;
     if (!project) return <NotFoundProjectPageComponent />;
 
     return (
         <section className={ProjectDetailPageComponentStyle.projectDetailSectionStyle}>
-            <article className={ProjectDetailPageComponentStyle.creatorsSectionStyle}>
+            <article id="creators"
+                     className={ProjectDetailPageComponentStyle.creatorsSectionStyle}>
                 <span className={ProjectDetailPageComponentStyle.projectTitle}>{t('projectDetail.projectName')} {language === 'fa' ? project?.title : project?.en_title}</span>
                 <span className={ProjectDetailPageComponentStyle.creatorsTitles}>{t('projectDetail.toolsUsed')}</span>
                 <div className={ProjectDetailPageComponentStyle.creatorsToolsDiv}>
@@ -140,15 +144,18 @@ export default function ProjectDetailPage() {
                         loading="lazy"
                     />
                 )}
-                <div className={ProjectDetailPageComponentStyle.projectDetailArticleDivStyle}>
+                <div id="problem"
+                     className={ProjectDetailPageComponentStyle.projectDetailArticleDivStyle}>
                     <span>{t('projectDetail.mainProblem')}</span>
                     <span>{language === 'fa' ? project?.problem : project?.en_problem}</span>
                 </div>
-                <div className={ProjectDetailPageComponentStyle.projectDetailArticleDivStyle}>
+                <div id="solution"
+                     className={ProjectDetailPageComponentStyle.projectDetailArticleDivStyle}>
                     <span>{t('projectDetail.ourSolution')}</span>
                     <span>{language === 'fa' ? project?.solution : project?.en_solution}</span>
                 </div>
-                <div className={ProjectDetailPageComponentStyle.projectDetailArticleDivStyle}>
+                <div id="learnings"
+                     className={ProjectDetailPageComponentStyle.projectDetailArticleDivStyle}>
                     <span>{t('projectDetail.weLearn')}</span>
                     <span>{language === 'fa' ? project?.learnings : project?.en_learnings}</span>
                 </div>
