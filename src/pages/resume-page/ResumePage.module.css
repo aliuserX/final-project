@@ -99,6 +99,7 @@
     display: flex;
     gap: 20px;
     flex-shrink: 0;
+    scroll-margin-top: 60px;
 }
 .sectionSpanSvg{
     border-radius: 5px;

@@ -14,6 +14,7 @@ import ResumePageSkeletonComponent
 import ErrorPageComponent from "../../components/error-page-component/errorPageComponent.tsx";
 import NotFoundMemberPageComponent
     from "../../components/not-found-member-page-component/NotFoundMemberPageComponent.tsx";
+import {useScrollToHash} from "../../lib/useScrollToHash.ts";
 
 
 type MemberPost = Pick<
@@ -138,6 +139,8 @@ export default function ResumePage() {
         getMember();
     }, [memberSlug]);
 
+    useScrollToHash(!loading && !error && !!member);
+
     if (loading) return <ResumePageSkeletonComponent />;
     if (error) return <ErrorPageComponent />;
     if (!member) return <NotFoundMemberPageComponent />;
@@ -174,7 +177,8 @@ export default function ResumePage() {
 
     return (
         <section className={ResumePageComponentStyle.resumeSectionStyle}>
-            <div className={ResumePageComponentStyle.profileMemberDiv}>
+            <div id="profileMember"
+                 className={ResumePageComponentStyle.profileMemberDiv}>
                 <img
                     src={supabase.storage
                         .from("memberImages")
@@ -273,7 +277,8 @@ export default function ResumePage() {
                 </div>
             </div>
             <div className={ResumePageComponentStyle.bioMemberDiv}>
-                <section className={ResumePageComponentStyle.aboutMeSection}>
+                <section id="aboutMe"
+                         className={ResumePageComponentStyle.aboutMeSection}>
                     <span className={ResumePageComponentStyle.sectionSpanSvg}>
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
                           <path fillRule="evenodd" d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-2 9a4 4 0 0 0-4 4v1a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1a4 4 0 0 0-4-4h-4Z" clipRule="evenodd"/>
@@ -284,7 +289,8 @@ export default function ResumePage() {
                         <span>{language === 'fa' ? member.bio : member.en_bio}</span>
                     </article>
                 </section>
-                <section className={ResumePageComponentStyle.aboutMeSection}>
+                <section id="skills"
+                         className={ResumePageComponentStyle.aboutMeSection}>
                     <span className={ResumePageComponentStyle.sectionSpanSvg}>
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                           <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m8 8-4 4 4 4m8 0 4-4-4-4m-2-3-4 14"/>
@@ -301,7 +307,8 @@ export default function ResumePage() {
                         </div>
                     </article>
                 </section>
-                <section className={ResumePageComponentStyle.aboutMeSection}>
+                <section id="expriences"
+                         className={ResumePageComponentStyle.aboutMeSection}>
                     <span className={ResumePageComponentStyle.sectionSpanSvg}>
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                           <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3.78552 9.5 12.7855 14l9-4.5-9-4.5-8.99998 4.5Zm0 0V17m3-6v6.2222c0 .3483 2 1.7778 5.99998 1.7778 4 0 6-1.3738 6-1.7778V11"/>
@@ -328,7 +335,8 @@ export default function ResumePage() {
                         ))}
                     </article>
                 </section>
-                <section className={ResumePageComponentStyle.aboutMeSection}>
+                <section id="projects"
+                         className={ResumePageComponentStyle.aboutMeSection}>
                     <span className={ResumePageComponentStyle.sectionSpanSvg}>
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                             <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 16H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v1M9 12H4m8 8V9h8v11h-8Zm0 0H9m8-4a1 1 0 1 0-2 0 1 1 0 0 0 2 0Z"/>
@@ -378,7 +386,8 @@ export default function ResumePage() {
                         </div>
                     </article>
                 </section>
-                <section className={ResumePageComponentStyle.aboutMeSection}>
+                <section id="writings"
+                         className={ResumePageComponentStyle.aboutMeSection}>
                     <span className={ResumePageComponentStyle.sectionSpanSvg}>
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                           <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 11V8a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1Zm0 0v2a4 4 0 0 1-4 4H5m14-6V8a1 1 0 0 0-1-1h-3a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1Zm0 0v2a4 4 0 0 1-4 4h-1"/>

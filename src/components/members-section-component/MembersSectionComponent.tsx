@@ -58,7 +58,10 @@ export default function MembersSectionComponent() {
                             </div>
                             <span>{language === 'fa' ? member.full_name : member.en_full_name}</span>
                             <span>{language === 'fa' ? member.role : member.en_role}</span>
-                            <Link to={`/teamList/${member.slug}`}>{t('memberList.resumeButton')}</Link>
+                            <Link to={`/teamList/${member.slug}`}
+                                  className={MembersSectionComponentStyle.resumeButton}>
+                                {t('memberList.resumeButton')}
+                            </Link>
                         </div>
                     ))}
                 </div>
