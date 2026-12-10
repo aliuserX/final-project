@@ -6,7 +6,8 @@ import {Link} from "react-router-dom";
 export default function HeroSectionComponent() {
     const t = useTranslation();
     return (
-        <section className={heroSectionComponentStyle.heroSection}>
+        <section id="heroSection"
+                 className={heroSectionComponentStyle.heroSection}>
             <article className={heroSectionComponentStyle.heroSectionInformation}>
                 <h1>{t('heroSection.miniTitle')}</h1>
                 <span>{t('heroSection.text1')}</span>
