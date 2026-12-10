@@ -25,6 +25,7 @@
     padding: 15px;
     border-radius: 7px;
     line-height: 2;
+    scroll-margin-top: 60px;
 }
 .projectDetailArticleDivStyle > span:first-child{
     font-weight: bold;

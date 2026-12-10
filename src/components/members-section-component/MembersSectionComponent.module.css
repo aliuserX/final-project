@@ -18,6 +18,7 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: 10px;
+    scroll-margin-top: 60px;
 }
 .memberDiv {
     color: var(--text);
@@ -48,6 +49,25 @@
 }
 .memberDiv span:first-of-type {
     font-weight: 600;
+}
+.resumeButton{
+    width: 100%;
+    max-width: 300px;
+    border-radius: 7px;
+    border : 2px solid #12A593;
+    background-color: var(--common-card-bg-color);
+    color: var(--text);
+    height: 50px;
+    cursor: pointer;
+    margin-top: auto;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.resumeButton:hover{
+    background-color:#12A593 ;
+    color: #ffffff !important;
 }
 @media (min-width: 500px) {
     .memberSectionTitleMemberDiv {
