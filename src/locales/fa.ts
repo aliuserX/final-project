@@ -6,7 +6,7 @@ const fa = {
     'nav.projects': 'پروژه ها',
     'nav.blog': 'وبلاگ',
 
-    'heroSection.miniTitle' : 'اعتماد , اعتماد , اعتماد' ,
+    'heroSection.miniTitle' : 'اعتماد , مسیر درست , تحقق ایده' ,
     'heroSection.text1' : 'اعتماد کن' ,
     'heroSection.text2' : 'پروژه‌تو تعریف کن و پرواز کن' ,
     'heroSection.contactButtonText' : 'ارتباط با ما' ,

@@ -8,7 +8,7 @@ const en = {
     'nav.projects': 'Projects',
     'nav.blog': 'Blog',
 
-    'heroSection.miniTitle' : 'Trust , Trust , Trust' ,
+    'heroSection.miniTitle' : 'Trust , the Right Path , Making Ideas Real' ,
     'heroSection.text1' : 'Trust us' ,
     'heroSection.text2' : 'tell us about your project, and take flight' ,
     'heroSection.contactButtonText' : 'Contact Us' ,
