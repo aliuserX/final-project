@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://final-project-chi-ruddy.vercel.app/sitemap.xml

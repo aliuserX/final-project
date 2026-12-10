@@ -31,7 +31,9 @@ export default function TeamListPage() {
         ? members.filter((member) => member.ready_to_collaborate === true)
         : members;
 
-    usePageMeta(t('nav.members'), 'با اعضای تیم راکت، مهارت‌ها و رزومه هر یک از توسعه‌دهندگان آشنا شوید.');
+    usePageMeta(t('nav.members'), language === 'fa'
+        ? 'با اعضای تیم راکت، مهارت‌ها و رزومهٔ هر یک از توسعه‌دهندگان آشنا شوید.'
+        : 'Meet the Rocket Team members, explore their skills, and view their developer resumes.');
 
     useEffect(() => {
         const getMembers = async () => {

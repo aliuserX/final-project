@@ -24,7 +24,17 @@ export default function BlogPage() {
     const [error, setError] = useState<string | null>(null);
     const t = useTranslation();
     const { language } = useLanguage();
-    usePageMeta(t('blogPage.mainTitle'), 'مقاله‌ها و نوشته‌های اعضای تیم راکت درباره توسعه نرم‌افزار و طراحی رابط کاربری.');
+    usePageMeta(t('blogPage.mainTitle'), language === 'fa'
+        ? 'مقاله‌ها و نوشته‌های تیم راکت دربارهٔ توسعهٔ نرم‌افزار و طراحی رابط کاربری.'
+        : 'Articles and notes from the Rocket Team about software development and user interface design.', {
+        structuredData: {
+            '@context': 'https://schema.org',
+            '@type': 'Blog',
+            name: t('blogPage.mainTitle'),
+            url: `${window.location.origin}/blog`,
+            inLanguage: language === 'fa' ? 'fa-IR' : 'en',
+        },
+    });
 
     useEffect(() => {
         let cancelled = false;
