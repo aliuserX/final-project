@@ -27,6 +27,8 @@ export default function ProjectDetailPage() {
     const [project, setProject] = useState<ProjectModel | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
+    const liveSiteUrl = project?.live_site_url?.trim();
+    const githubRepoUrl = project?.github_repo_url?.trim();
 
 
     useEffect(() => {
@@ -110,28 +112,28 @@ export default function ProjectDetailPage() {
                     ))}
                 </div>
                 <div className={ProjectDetailPageComponentStyle.projectDetailButtonsDiv}>
-                    {project?.live_site_url && (
-                        <a
-                            className={ProjectDetailPageComponentStyle.projectLiveButton}
-                            href={project.live_site_url.startsWith('http')
-                                ? project.live_site_url
-                                : `https://${project.live_site_url}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            {t('projectDetail.liveSite')}
-                        </a>
-                    )}
-                    {project?.github_repo_url && (
-                        <a
-                            className={ProjectDetailPageComponentStyle.projectGitLinkButton}
-                            href={project.github_repo_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            {t('projectDetail.GitHubLink')}
-                        </a>
-                    )}
+                    <a
+                        className={`${ProjectDetailPageComponentStyle.projectLiveButton} ${!liveSiteUrl ? ProjectDetailPageComponentStyle.disabledButton : ''}`}
+                        href={liveSiteUrl
+                            ? liveSiteUrl.startsWith('http') ? liveSiteUrl : `https://${liveSiteUrl}`
+                            : undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-disabled={!liveSiteUrl}
+                        tabIndex={liveSiteUrl ? undefined : -1}
+                    >
+                        {t('projectDetail.liveSite')}
+                    </a>
+                    <a
+                        className={`${ProjectDetailPageComponentStyle.projectGitLinkButton} ${!githubRepoUrl ? ProjectDetailPageComponentStyle.disabledButton : ''}`}
+                        href={githubRepoUrl || undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-disabled={!githubRepoUrl}
+                        tabIndex={githubRepoUrl ? undefined : -1}
+                    >
+                        {t('projectDetail.GitHubLink')}
+                    </a>
                 </div>
             </article>
             <article className={ProjectDetailPageComponentStyle.projectDetailArticleStyle}>

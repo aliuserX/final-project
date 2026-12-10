@@ -74,6 +74,7 @@
     padding: 0 15px;
     position: relative;
     font-size: 14px;
+    text-decoration: none;
 }
 .readyToCollaborateStyle{
     border: 2px solid #0095DA;

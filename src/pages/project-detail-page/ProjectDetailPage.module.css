@@ -122,6 +122,10 @@
     flex-shrink: 0;
     font-size: 12px;
 }
+.disabledButton {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 @media (min-width: 700px) {
     .projectDetailSectionStyle{
         grid-template-columns: auto 1fr;
