@@ -229,7 +229,6 @@
     gap: 10px;
     width: 100%;
     overflow: hidden;
-    align-items: center;
 }
 .headerNoteDiv >  span:first-child{
     flex: 1;
