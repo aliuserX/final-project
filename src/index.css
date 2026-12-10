@@ -34,7 +34,6 @@ html {
     scroll-padding-top: 64px;
 }
 body {
-    font-feature-settings: "ss02" !important;
     font-family: 'IRANSansX' , Tahoma , sans-serif !important;
     font-weight: 400 !important;
     margin: 0;
@@ -44,6 +43,12 @@ body {
     flex-direction: column;
     background-color: var(--page-bg);
     color: var(--text);
+}
+html[lang="fa"] body {
+    font-feature-settings: "ss02" !important;
+}
+html[lang="en"] body {
+    font-feature-settings: normal !important;
 }
 button,
 input,
